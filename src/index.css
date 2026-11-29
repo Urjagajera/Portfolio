@@ -419,3 +419,13 @@ html[data-theme='dark'] .term-wrap { background: rgba(236, 236, 232, .45); }
 @keyframes termBlink { 50% { opacity: 0 } }
 .m-btn.m-btn-term { background: #0b100c; color: #b9f5c0; font-family: 'Courier Prime', monospace; font-weight: 700; box-shadow: 3px 3px 0 #7be08a; }
 @media (prefers-reduced-motion: reduce) { .term-glyph i { animation: none; } }
+
+/* "Watch the film" button over a narrated project film (LoopVideo film mode) */
+.film-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 14px; border: 0; border-radius: 10px; background: rgba(20, 20, 20, .32); color: #fff; font-family: Syne, sans-serif; font-weight: 800; font-size: 22px; cursor: pointer; transition: background-color .2s; }
+.film-play:hover { background: rgba(20, 20, 20, .18); }
+.film-play-icon { display: grid; place-items: center; width: 64px; height: 64px; padding-left: 5px; border-radius: 50%; background: #fdeb7a; color: #141414; font-size: 26px; border: 2.5px solid #141414; box-shadow: 4px 4px 0 #141414; transition: transform .2s cubic-bezier(.2,.9,.3,1.5); }
+.film-play:hover .film-play-icon { transform: scale(1.1); }
+.film-play > span:last-child { background: #141414; padding: 6px 14px; border-radius: 999px; }
+.film-play small { font-family: 'Hanken Grotesk', sans-serif; font-weight: 500; font-size: 15px; opacity: .8; margin-left: 6px; }
+@media (max-width: 600px) { .film-play { flex-direction: column; gap: 8px; font-size: 16px; } .film-play-icon { width: 52px; height: 52px; font-size: 20px; } }
+@media (max-width: 600px) { .film-play small { display: block; margin: 2px 0 0; text-align: center; font-size: 12px; } .film-play > span:last-child { text-align: center; border-radius: 14px; } }
