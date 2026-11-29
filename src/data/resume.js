@@ -203,22 +203,6 @@ export const PROJECTS = [
     ],
     diagram: { src: '/assets/resume/nutrifit-how-it-works.webp', caption: 'How NutriFit works', whole: true },
   },
-  {
-    name: 'Smart Expense Analyzer',
-    subtitle: 'CSV spending analysis tool',
-    badge: '2025',
-    meta: 'Individual | Completed',
-    points: [
-      'Built a Python tool that reads CSV bank/expense statements and analyzes spending automatically, without manual data entry.',
-      'Grouped and totalled transactions across 4 expense categories using Python’s csv module.',
-      'Generated pie chart visualizations with Matplotlib to make spending patterns easy to read at a glance.',
-      "Added exportable reports so the analysis isn't locked inside the script.",
-    ],
-    shots: [png('expense-1', 'Expense distribution by category')],
-    tech: 'Python, csv module, Matplotlib',
-    diagram: { src: '/assets/resume/expense-how-it-works.webp', caption: 'How Smart Expense Analyzer works', whole: true },
-    repo: 'https://github.com/Urjagajera/Smart-Expense-Analyzer',
-  },
 ];
 
 export const SKILLS = [

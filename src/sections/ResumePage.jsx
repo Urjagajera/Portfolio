@@ -155,7 +155,7 @@ function Projects() {
           <Links live={p.live} repo={p.repo} />
           {p.video && <LoopVideo {...p.video} style={{ margin: '6px 0 26px' }} />}
           {p.videos && (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 22, margin: '6px 0 26px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 22, margin: '6px 0 26px', alignItems: 'start' }}>
               {p.videos.map((v) => (
                 <div key={v.src}>
                   <Label style={{ margin: '0 0 8px' }}>{v.label}</Label>
