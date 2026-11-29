@@ -81,7 +81,7 @@ const Tech = ({ t }) => (
   </div>
 );
 
-// "Live demo ↗" / "GitHub ↗" pills. A sample link shows as a dashed pill that goes nowhere (hidden once marks are off).
+// "Live site ↗" / "GitHub ↗" pills. A sample link shows as a dashed pill that goes nowhere (hidden once marks are off).
 function LinkBtn({ href, children, dark }) {
   if (!href) return null;
   const base = { display: 'inline-flex', alignItems: 'center', gap: 8, height: 44, padding: '0 20px', borderRadius: 22, fontSize: 17, textDecoration: 'none', border: '1.5px solid #222' };
@@ -93,7 +93,7 @@ function LinkBtn({ href, children, dark }) {
 }
 const Links = ({ live, repo }) => ((live || repo) ? (
   <div className="flex flex-wrap" style={{ gap: 12, margin: '4px 0 26px' }}>
-    <LinkBtn href={live} dark>Live demo</LinkBtn>
+    <LinkBtn href={live} dark>Live site</LinkBtn>
     <LinkBtn href={repo}>GitHub</LinkBtn>
   </div>
 ) : null);

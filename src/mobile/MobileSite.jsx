@@ -165,7 +165,7 @@ function Thumbs({ items, open }) {
 
 const Links = ({ repo, live }) => ((repo || live) ? (
   <div className="m-links">
-    {live && !/^\[\[/.test(live) && <a className="m-btn m-btn-dark" href={live} target="_blank" rel="noreferrer">Live demo &#8599;</a>}
+    {live && !/^\[\[/.test(live) && <a className="m-btn m-btn-dark" href={live} target="_blank" rel="noreferrer">Live site &#8599;</a>}
     {repo && <a className="m-btn" href={repo} target="_blank" rel="noreferrer">GitHub &#8599;</a>}
   </div>
 ) : null);
