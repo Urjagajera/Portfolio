@@ -7,7 +7,7 @@ export const CERT_CATEGORIES = ['Leadership & Work', 'Courses & Coding', 'Hackat
 export const CERTS = [
   {
     id: 'chaos2commit-winner', cat: 'Hackathons', file: 'chaos2commit-winner.webp', w: 1400, h: 1018,
-    title: 'CHAOS2COMMIT 2026: 2nd Position', by: 'Futurrizon Technologies × CHARUSAT University', date: '25 to 26 September 2026 (2 days)',
+    title: 'CHAOS2COMMIT 2026: 2nd Position', by: 'Futurrizon Technologies Pvt. Ltd. × CHARUSAT University', date: '25 to 26 September 2026 (2 days)',
     rows: [
       ['Achievement', 'Secured 2nd position at this 2-day technology innovation hackathon with Nirman, an AI-powered solution builder that takes an idea from concept to a structured, working application.'],
       ['My role', 'One of 2 full-stack developers in a 3-member team: built the React/TypeScript frontend (landing page, use case and ER diagrams, interactive graph, editable blueprint, multilingual support), wrote the system prompts and implemented RAG.'],

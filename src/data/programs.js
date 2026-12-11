@@ -55,7 +55,7 @@ export const PROGRAMS = [
     goals: ['Useful, not flashy', 'Context that persists', 'Structured outputs', 'Fits the product'],
     features: ['Assistants with long-term memory using the Groq SDK', 'Multi-step workflows with LangChain and LangGraph', 'Background AI that extracts action items from conversations', 'Backends with FastAPI, PostgreSQL, SQLAlchemy and Pydantic'],
     impact: ['Nirman won 2nd Prize at CHAOS2COMMIT 2026', 'Strux: two AI modes with memory and weekly AI-generated reports', 'Autonomous task extraction, so conversations turn into action items'],
-    research: [['Recognised: '], ['2nd Prize at CHAOS2COMMIT 2026', 1], [', organized by Futurizzon Technologies, Ahmedabad.']],
+    research: [['Recognised: '], ['2nd Prize at CHAOS2COMMIT 2026', 1], [', organized by Futurrizon Technologies Pvt. Ltd., Ahmedabad.']],
   },
   {
     id: 'data',

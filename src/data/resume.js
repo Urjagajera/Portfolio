@@ -5,8 +5,8 @@
 // editing to see them with a dashed yellow highlight.
 export const MARK_PLACEHOLDERS = false;
 
-export const RESUME_PDF = '/Urja_Gajera_Resume.pdf';
-export const CV_PDF = '/Urja_Gajera_CV.pdf';
+export const RESUME_PDF = '/Urja_Gajera_Resume.pdf?v=2026-12-11';
+export const CV_PDF = '/Urja_Gajera_CV.pdf?v=2026-12-11';
 
 export const LINKS = {
   linkedin: 'https://linkedin.com/in/urja-gajera-a70aa631a',
@@ -100,7 +100,7 @@ export const PROJECTS = [
     shots: [png('nirman-1', 'Nirman workspaces dashboard'), png('nirman-2', 'CampusBridge — a generated app'), png('photo-nirman-prize', 'Receiving the 2nd prize at CHAOS2COMMIT')],
     tech: 'React, TypeScript, Vite, Tailwind CSS, Python, FastAPI, PostgreSQL, SQLAlchemy, Pydantic, Alembic, JWT, Docker, Groq, Google Gemini, OpenRouter',
     video: { src: '/assets/resume/nirman-product-demo.mp4', poster: '/assets/resume/nirman-product-demo-poster.webp', caption: 'Product demo: idea to deployed app, end to end', controls: true, ratio: '1280 / 680' },
-    achievement: '2nd Prize at CHAOS2COMMIT 2026, organized by Futurizzon Technologies, Ahmedabad.',
+    achievement: '2nd Prize at CHAOS2COMMIT 2026, organized by Futurrizon Technologies Pvt. Ltd., Ahmedabad.',
   },
   {
     name: 'CourtCall',
@@ -108,7 +108,7 @@ export const PROJECTS = [
     badge: 'Nexconn Build Challenge 2026',
     meta: 'Team of 4 | Live',
     pitch: 'eCourts tells you which day; CourtCall tells you how far the court has reached. A junior taps one button in court, every firm sharing that courtroom sees it within a second, and each client is alerted about their own case.',
-    role: 'I built most of CourtCall (83 of the 88 commits): the React app for all five roles, the Express API and its update rules, the Nexconn integration, client links, briefings and translation. My teammate Khushi Undhad added staff alerts and phone-layout fixes.',
+    role: 'I built most of CourtCall: the React app for all five roles, the Express API and its update rules, the Nexconn integration, client links, briefings and translation. My teammate Khushi Undhad added staff alerts and phone-layout fixes.',
     points: [
       'One-tap courtroom reporting for juniors: Now hearing, Passed over, Recalled, Adjourned, Break, Not sitting, Court risen, with a 10-second undo.',
       'Progress you can trust: every update carries the version it builds on, so a late or conflicting tap is refused (409) instead of overwriting newer progress; big jumps need confirmation and quiet rooms are marked stale.',
@@ -283,7 +283,7 @@ export const HACKATHON_STATS = [['10+', 'hackathons'], ['15', 'events volunteere
 export const HACKATHONS = [
   {
     name: 'CHAOS2COMMIT 2026',
-    by: 'Futurizzon Technologies, Ahmedabad',
+    by: 'Futurrizon Technologies Pvt. Ltd., Ahmedabad',
     project: 'Nirman, an AI-powered solution builder',
     role: 'One of 2 full-stack developers: built the React/TypeScript frontend (landing page, use case and ER diagrams, interactive graph, editable solution blueprint, multilingual support), wrote the system prompts, built chat isolation and implemented RAG in the AI pipeline.',
     result: '2nd Prize',
@@ -319,7 +319,7 @@ export const HACKATHONS = [
 export const CODING_PROFILES = [['1300+', 'problems solved on CodeChef'], ['Diamond', 'Problem Solver badge']];
 
 export const ACHIEVEMENTS = [
-  { text: '2nd Prize at CHAOS2COMMIT 2026, organized by Futurizzon Technologies, Ahmedabad (Nirman).', img: png('photo-nirman-prize', 'CHAOS2COMMIT 2nd prize') },
+  { text: '2nd Prize at CHAOS2COMMIT 2026, organized by Futurrizon Technologies Pvt. Ltd., Ahmedabad (Nirman).', img: png('photo-nirman-prize', 'CHAOS2COMMIT 2nd prize') },
   { text: 'Solved 1300+ problems on CodeChef and earned the Problem Solver Diamond Badge, across C, C++, Java, Python and Web Development.', img: cert('codechef-diamond.jpg', 'CodeChef Problem Solver Diamond Badge') },
   { text: 'NPTEL Elite certification in Theory of Computation, IIT Kanpur (one of 754 candidates certified).', img: cert('nptel-toc.webp', 'NPTEL Elite: Theory of Computation') },
   { text: 'Won first place and the Dhyan Chand Trophy in the inter-institute basketball tournament at CHARUSAT.', img: cert('dhyan-chand-cup.webp', 'Major Dhyan Chand Cup, basketball champions') },
