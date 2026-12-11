@@ -226,13 +226,14 @@ export const PROJECTS = [
 ];
 
 export const SKILLS = [
-  ['Programming Languages', 'Python, Java, C++, C, JavaScript, TypeScript, SQL, HTML, CSS'],
-  ['Frameworks & Libraries', 'React, Next.js, Flask, FastAPI, Node.js, Express.js, Tailwind CSS'],
-  ['AI / ML', 'Groq, Google Gemini, OpenRouter, LangChain, LangGraph, RAG, prompt engineering'],
-  ['Databases', 'MySQL, PostgreSQL, Supabase'],
-  ['Testing & DevOps', 'Jest, Pytest, Docker, GitHub Actions (CI/CD)'],
-  ['Concepts', 'REST APIs, JWT authentication, Object-Oriented Programming, Data Structures & Algorithms'],
-  ['Tools & Platforms', 'Git, GitHub, Postman, Vercel, Power BI, Jupyter Notebook, Figma, Google Colab, Kaggle'],
+  ['Programming Languages', 'Python, TypeScript, JavaScript, SQL, Java, C++, C, HTML, CSS'],
+  ['Frontend', 'React, Next.js, Vite, Tailwind CSS, installable offline apps (PWA)'],
+  ['Backend', 'Node.js, Express.js, FastAPI, Flask, REST APIs, JWT authentication, Socket.IO'],
+  ['Databases & ORMs', 'PostgreSQL, MySQL, Supabase, Prisma, Drizzle ORM, SQLAlchemy, pgvector'],
+  ['AI / ML', 'Groq, Google Gemini, OpenRouter, LangChain, LangGraph, RAG, Whisper, sentence-transformers, OCR (Tesseract.js), prompt engineering'],
+  ['Testing & DevOps', 'Pytest, Jest, Vitest, Playwright, Docker, GitHub Actions (CI/CD), Vercel'],
+  ['Data', 'Pandas, Matplotlib, Chart.js, Jupyter Notebook, Google Colab, Kaggle'],
+  ['Concepts & Tools', 'Object-Oriented Programming, Data Structures & Algorithms, Git, GitHub, Postman'],
 ];
 
 export const LEADERSHIP = [

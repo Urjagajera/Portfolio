@@ -66,7 +66,7 @@ export const PROGRAMS = [
     hi: '#ff86ad',
     tone: '#fbe6ee',
     stage: ['data', 'to dashboard'],
-    chips: [['dashboards', '#f7f8dc'], ['role-based portals', '#e9e3fa'], ['Chart.js', '#e3f2fb'], ['Pandas', '#e5f7e2'], ['Matplotlib', '#fbe9dd'], ['Power BI', '#e7f7ea']],
+    chips: [['dashboards', '#f7f8dc'], ['role-based portals', '#e9e3fa'], ['Chart.js', '#e3f2fb'], ['Pandas', '#e5f7e2'], ['Matplotlib', '#fbe9dd']],
     intro: 'I turn raw data and live API responses into dashboards and charts that different kinds of users can understand at a glance.',
     challenges: [
       [['Data in CSV files', 1], [' that nobody reads']],
@@ -78,7 +78,7 @@ export const PROGRAMS = [
     ],
     about: [
       [['During my internship I built frontend dashboards and multiple role-based portals for an agricultural supply-chain platform, connected to backend REST APIs so they ran on real data. '], ['Each role sees what matters to them.', 1]],
-      [['On the analysis side, I use Python with Pandas and Matplotlib, Chart.js in web apps, and Power BI.']],
+      [['On the analysis side, I use Python with Pandas and Matplotlib, and Chart.js in web apps.']],
     ],
     goals: ['Clarity at a glance', 'Live data', 'Right view per role', 'Exportable reports'],
     features: ['Role-based dashboards in React 19 and Tailwind CSS', 'Frontend wired to REST APIs and Socket.IO updates', 'Chart.js visualizations: NutriFit water and weight tracking', 'SchemeSetu: filters and counts across 4,722 government schemes'],
