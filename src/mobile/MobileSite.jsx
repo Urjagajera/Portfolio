@@ -123,6 +123,7 @@ function Hero({ onQuick }) {
       <div className="m-cta intro-fade" style={{ '--d': '1350ms' }}>
         <button type="button" className="m-btn m-btn-dark" onClick={onQuick}>&#9201; 60-second view</button>
         <a className="m-btn" href={R.RESUME_PDF} target="_blank" rel="noreferrer" download>Download resume &#8595;</a>
+        <a className="m-btn" href={R.CV_PDF} target="_blank" rel="noreferrer" download>CV &#8595;</a>
         <button type="button" className="m-btn m-btn-term" onClick={() => window.dispatchEvent(new Event('open-terminal'))}>
           <span className="term-glyph" aria-hidden="true">&gt;<i>_</i></span> Open my terminal
         </button>
@@ -331,6 +332,7 @@ function SummaryContact() {
     <>
       <p className="m-p">{R.SUMMARY}</p>
       <a className="m-btn m-btn-dark" href={R.RESUME_PDF} target="_blank" rel="noreferrer" download>Download resume (PDF) &#8595;</a>
+      <a className="m-btn" href={R.CV_PDF} target="_blank" rel="noreferrer" download style={{ marginLeft: 8 }}>Full CV &#8595;</a>
       <ContactLinks />
       {chart && (
         <a className="m-chart" href={L.github} target="_blank" rel="noreferrer">

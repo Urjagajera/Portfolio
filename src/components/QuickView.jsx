@@ -65,6 +65,7 @@ export default function QuickView({ open, onClose }) {
           <span className="qv-open"><i className="visitor-dot" aria-hidden="true" />{R.AVAILABILITY}</span>
           <div className="qv-actions">
             <Btn href={R.RESUME_PDF} download primary>Download resume &#8595;</Btn>
+            <Btn href={R.CV_PDF} download>CV (2 pages) &#8595;</Btn>
             <Btn onClick={copyEmail}>{copied ? 'Email copied ✓' : R.CONTACT.email}</Btn>
             <Btn href={R.LINKS.linkedin}>LinkedIn &#8599;</Btn>
             <Btn href={R.LINKS.github}>GitHub &#8599;</Btn>

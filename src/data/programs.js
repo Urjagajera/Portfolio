@@ -105,13 +105,13 @@ export const PROGRAMS = [
       [['A demo', 1], [' that has to work on the day']],
     ],
     about: [
-      [['I have taken part in 5+ hackathons, volunteered at 15 events and organized 4. '], ['My first was the Odoo x CHARUSAT Hackathon, where I worked on API and integration for TaxMate in 24 hours.', 1]],
+      [['I have taken part in 10+ hackathons, volunteered at 15 events and organized 4. '], ['My first was the Odoo x CHARUSAT Hackathon, where I worked on API and integration for TaxMate in 24 hours.', 1]],
       [['I serve as Secretary of the IEEE CHARUSAT Student Branch (2025 - 2026), after being Secretary of IEEE WIE (2025). That means communicating, taking responsibility and working with different people.']],
     ],
     goals: ['Ship on time', 'Own a role', 'Team first', 'Learn fast'],
     features: ['API and backend integration under time pressure', 'Idea to working demo in a team of 3 to 4', 'Event coordination as IEEE volunteer and Secretary', 'Hackathons: Odoo, MSBC (finalist), Bharatiya Antariksh (ISRO), We For She Hacker-ramp'],
     impact: ['2nd Prize at CHAOS2COMMIT 2026 with Nirman', 'TaxMate built in 24 hours at Odoo x CHARUSAT 2025', 'Dhyan Chand Cup basketball champion and Karate Purple Belt: teamwork and discipline off the keyboard too'],
-    research: [['Track record: '], ['5+ hackathons, 15 events volunteered, 4 organized', 1], [', one 2nd Prize.']],
+    research: [['Track record: '], ['10+ hackathons, 15 events volunteered, 4 organized', 1], [', one 2nd Prize.']],
   },
 ];
 

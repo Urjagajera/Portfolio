@@ -6,6 +6,7 @@
 export const MARK_PLACEHOLDERS = false;
 
 export const RESUME_PDF = '/Urja_Gajera_Resume.pdf';
+export const CV_PDF = '/Urja_Gajera_CV.pdf';
 
 export const LINKS = {
   linkedin: 'https://linkedin.com/in/urja-gajera-a70aa631a',
@@ -70,9 +71,9 @@ export const INTERNSHIP = {
   company: 'MCT IT Solutions Pvt. Ltd.',
   period: '12 May 2026 - 12 June 2026',
   project: 'Company Project: EGE Agritech (agricultural supply-chain platform) | 4-member team | Ahmedabad, Gujarat',
-  stats: [['4', 'role-based portals'], ['Lead', 'frontend developer'], ['Live', 'data over REST APIs'], ['4', 'member team']],
+  stats: [['4', 'role-based portals'], ['React 19', 'and TypeScript'], ['Live', 'data over REST APIs'], ['4', 'member team']],
   points: [
-    'Led frontend development in a 4-member team and built all the role-based dashboards and portals in React 19 and TypeScript, for farmers, warehouse workers, operations managers and delivery partners.',
+    'Built the role-based dashboards and portals in React 19 and TypeScript for farmers, warehouse workers, operations managers and delivery partners.',
     'Connected the dashboards to Node.js, Express.js, Prisma and MySQL REST APIs so every dashboard shows live data, and developed the login module and API routes with the team.',
     'Implemented a responsive UI with Tailwind CSS across all portals.',
     'Added form validation on both the frontend and the backend.',
@@ -105,7 +106,7 @@ export const PROJECTS = [
     name: 'CourtCall',
     subtitle: 'Real-time Courtroom Communication',
     badge: 'Nexconn Build Challenge 2026',
-    meta: '2-member team | Live',
+    meta: 'Team of 4 | Live',
     pitch: 'eCourts tells you which day; CourtCall tells you how far the court has reached. A junior taps one button in court, every firm sharing that courtroom sees it within a second, and each client is alerted about their own case.',
     role: 'I built most of CourtCall (83 of the 88 commits): the React app for all five roles, the Express API and its update rules, the Nexconn integration, client links, briefings and translation. My teammate Khushi Undhad added staff alerts and phone-layout fixes.',
     points: [
@@ -277,7 +278,7 @@ export const LEADERSHIP_MEDIA = [
   cert('step-talk.webp', 'STEP Talk, IEEE CSPIT SB'),
 ];
 
-export const HACKATHON_STATS = [['5+', 'hackathons'], ['15', 'events volunteered'], ['4', 'events organized'], ['2nd', 'prize at CHAOS2COMMIT']];
+export const HACKATHON_STATS = [['10+', 'hackathons'], ['15', 'events volunteered'], ['4', 'events organized'], ['2nd', 'prize at CHAOS2COMMIT']];
 
 export const HACKATHONS = [
   {

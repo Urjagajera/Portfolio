@@ -378,7 +378,9 @@ function Contact() {
         <a href={R.RESUME_PDF} target="_blank" rel="noreferrer" download style={{ display: 'inline-flex', alignItems: 'center', gap: 10, height: 56, padding: '0 28px', borderRadius: 28, background: '#111', color: '#fff', fontSize: 19, textDecoration: 'none', boxShadow: '4px 4px 0 #f4717f' }}>
           Download resume (PDF) &#8595;
         </a>
-        <SampleTag>sample PDF for now</SampleTag>
+        <a href={R.CV_PDF} target="_blank" rel="noreferrer" download style={{ display: 'inline-flex', alignItems: 'center', gap: 10, height: 56, padding: '0 28px', borderRadius: 28, background: '#fff', color: '#111', border: '2px solid #111', fontSize: 19, textDecoration: 'none' }}>
+          Full CV (2 pages) &#8595;
+        </a>
       </div>
       <ContactButtons />
       {chart && (

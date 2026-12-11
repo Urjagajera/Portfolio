@@ -19,13 +19,14 @@ const HELP = [
   ['achievements', 'prizes and badges'],
   ['contact', 'how to reach me'],
   ['resume', 'download my resume'],
+  ['cv', 'download my full CV (2 pages)'],
   ['hire', 'the short pitch'],
   ['theme', 'pull the lamp (light / dark)'],
   ['guess', 'a tiny number game'],
   ['clear', 'clean the screen'],
   ['exit', 'close the terminal'],
 ];
-const COMMANDS = ['help', 'whoami', 'about', 'projects', 'project', 'skills', 'experience', 'education', 'achievements', 'contact', 'resume', 'hire', 'theme', 'guess', 'clear', 'exit', 'ls', 'cat', 'date', 'sudo', 'github', 'linkedin', 'coffee'];
+const COMMANDS = ['help', 'whoami', 'about', 'projects', 'project', 'skills', 'experience', 'education', 'achievements', 'contact', 'resume', 'cv', 'hire', 'theme', 'guess', 'clear', 'exit', 'ls', 'cat', 'date', 'sudo', 'github', 'linkedin', 'coffee'];
 
 function run(raw, ctx) {
   const line = raw.trim();
@@ -47,7 +48,7 @@ function run(raw, ctx) {
       return (<div className="t-grid">{HELP.map(([k, v]) => <React.Fragment key={k}><b>{k}</b><span>{v}</span></React.Fragment>)}</div>);
     case 'whoami': return `Urja Gajera. ${R.HEADLINE}. ${R.AVAILABILITY}.`;
     case 'about': return R.SUMMARY;
-    case 'ls': return <span>about.txt  skills.txt  projects/  <A href={R.RESUME_PDF}>resume.pdf</A></span>;
+    case 'ls': return <span>about.txt  skills.txt  projects/  <A href={R.RESUME_PDF}>resume.pdf</A>  <A href={R.CV_PDF}>cv.pdf</A></span>;
     case 'cat':
       if (/about/.test(arg)) return R.SUMMARY;
       if (/skills/.test(arg)) return run('skills', ctx);
@@ -92,6 +93,7 @@ function run(raw, ctx) {
     case 'github': window.open(R.LINKS.github, '_blank', 'noopener'); return 'Opening GitHub...';
     case 'linkedin': window.open(R.LINKS.linkedin, '_blank', 'noopener'); return 'Opening LinkedIn...';
     case 'resume': return <span>Here you go: <A href={R.RESUME_PDF}>Urja_Gajera_Resume.pdf ↓</A></span>;
+    case 'cv': return <span>The full version: <A href={R.CV_PDF}>Urja_Gajera_CV.pdf ↓</A></span>;
     case 'hire':
       return (
         <div>
