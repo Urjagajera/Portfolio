@@ -5,8 +5,8 @@
 // editing to see them with a dashed yellow highlight.
 export const MARK_PLACEHOLDERS = false;
 
-export const RESUME_PDF = '/Urja_Gajera_Resume.pdf?v=2026-12-11';
-export const CV_PDF = '/Urja_Gajera_CV.pdf?v=2026-12-11';
+export const RESUME_PDF = '/Urja_Gajera_Resume.pdf?v=2026-12-14';
+export const CV_PDF = '/Urja_Gajera_CV.pdf?v=2026-12-14';
 
 export const LINKS = {
   linkedin: 'https://linkedin.com/in/urja-gajera-a70aa631a',
