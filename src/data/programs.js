@@ -22,12 +22,12 @@ export const PROGRAMS = [
     ],
     about: [
       [['I build with React, Next.js, Node.js, Express and Flask on top of MySQL, PostgreSQL and Supabase. '], ['I handle the whole stack, so nothing gets lost between design, API and database.', 1]],
-      [['Strux, my AI productivity workspace, was built and deployed entirely by me. NutriFit is a Flask platform with user and admin roles, and my internship work covered role-based portals connected to live REST APIs.']],
+      [['Strux, my AI productivity workspace, was built and deployed entirely by me. NutriFit is a Flask platform with user and admin roles, and at my internship I built the farmer, delivery partner and admin apps of a supply-chain platform, with their APIs.']],
     ],
     goals: ['Working end to end', 'Secure by default', 'Responsive everywhere', 'Deployed and live'],
     features: ['React / Next.js frontends styled with Tailwind CSS', 'REST APIs with Node.js, Express or Flask', 'Authentication, roles, password hashing, CSRF protection', 'Database design in MySQL, PostgreSQL or Supabase, deployed on Vercel'],
-    impact: ['Strux: 9 dashboard modules on a 10-table database, deployed on Vercel', 'NutriFit: 12 - 15 pages and 6 tables with separate User and Admin roles', 'EGE Agritech: multiple role-based portals for farmers, warehouse workers, managers and delivery partners'],
-    research: [['Built, shipped and running: '], ['Strux, NutriFit and the EGE Agritech portals', 1], [' are all full-stack work.']],
+    impact: ['Strux: 9 dashboard modules on a 10-table database, deployed on Vercel', 'NutriFit: 12 - 15 pages and 6 tables with separate User and Admin roles', 'EGE Agritech: the farmer mobile app and PWA, the delivery partner PWA and admin user management'],
+    research: [['Built, shipped and running: '], ['Strux, NutriFit and my EGE Agritech apps', 1], [' are all full-stack work.']],
   },
   {
     id: 'ai',
@@ -77,13 +77,13 @@ export const PROGRAMS = [
       [['Progress that is '], ['hard to see', 1], [' over time']],
     ],
     about: [
-      [['During my internship I built frontend dashboards and multiple role-based portals for an agricultural supply-chain platform, connected to backend REST APIs so they ran on real data. '], ['Each role sees what matters to them.', 1]],
+      [['During my internship I built the admin user management pages and the farmer and delivery partner apps for an agricultural supply-chain platform, connected to backend REST APIs so they ran on real data. '], ['Each role sees what matters to them.', 1]],
       [['On the analysis side, I use Python with Pandas and Matplotlib, and Chart.js in web apps.']],
     ],
     goals: ['Clarity at a glance', 'Live data', 'Right view per role', 'Exportable reports'],
-    features: ['Role-based dashboards in React 19 and Tailwind CSS', 'Frontend wired to REST APIs and Socket.IO updates', 'Chart.js visualizations: NutriFit water and weight tracking', 'SchemeSetu: filters and counts across 4,722 government schemes'],
-    impact: ['Internship: dashboards for farmers, warehouse workers, operations managers and delivery partners', 'Strux: a 365-day habit tracker and weekly reports'],
-    research: [['Where it shows: '], ['EGE Agritech dashboards, NutriFit charts and the Strux habit tracker', 1], ['.']],
+    features: ['Role-based pages in React and Tailwind CSS', 'Frontend wired to REST APIs and Socket.IO updates', 'Chart.js visualizations: NutriFit water and weight tracking', 'SchemeSetu: filters and counts across 4,722 government schemes'],
+    impact: ['Internship: admin user management and the farmer and delivery partner apps', 'Strux: a 365-day habit tracker and weekly reports'],
+    research: [['Where it shows: '], ['EGE Agritech admin pages, NutriFit charts and the Strux habit tracker', 1], ['.']],
   },
   {
     id: 'sprint',

@@ -31,7 +31,7 @@ export const FOLDERS = [
   { id: 'r-playground', label: 'Playground', open: true },
 ];
 
-export const SUMMARY = 'Computer Science student with a strong interest in full-stack web development and practical application of AI in real products. Comfortable across React, Next.js, Node.js, Flask and SQL databases, with experience taking projects from idea to working, deployed applications. Completed a software development internship at MCT IT Solutions, building role-based dashboards for a real agricultural supply-chain platform as part of a 4-person team, and has separately built and shipped individual full-stack projects on the side. Also active in hackathons, technical clubs and student leadership.';
+export const SUMMARY = 'Computer Science student with a strong interest in full-stack web development and practical application of AI in real products. Comfortable across React, Next.js, Node.js, Flask and SQL databases, with experience taking projects from idea to working, deployed applications. Completed a software development internship at MCT IT Solutions, building the farmer, delivery partner and admin apps for a real agricultural supply-chain platform as part of a 4-person team, and has separately built and shipped individual full-stack projects on the side. Also active in hackathons, technical clubs and student leadership.';
 
 // recruiter-facing summary: the hero impact strip and the 60-second view both read from these
 export const HEADLINE = 'Full-stack & AI developer · B.Tech CSE, CHARUSAT (2024 - 2028)';
@@ -71,16 +71,14 @@ export const INTERNSHIP = {
   company: 'MCT IT Solutions Pvt. Ltd.',
   period: '12 May 2026 - 12 June 2026',
   project: 'Company Project: EGE Agritech (agricultural supply-chain platform) | 4-member team | Ahmedabad, Gujarat',
-  stats: [['4', 'role-based portals'], ['React 19', 'and TypeScript'], ['Live', 'data over REST APIs'], ['4', 'member team']],
+  stats: [['Farmer', 'mobile app + PWA'], ['Delivery', 'partner PWA'], ['Admin', 'user management + APIs'], ['4', 'member team']],
   points: [
-    'Built the role-based dashboards and portals in React 19 and TypeScript for farmers, warehouse workers, operations managers and delivery partners.',
-    'Connected the dashboards to Node.js, Express.js, Prisma and MySQL REST APIs so every dashboard shows live data, and developed the login module and API routes with the team.',
-    'Implemented a responsive UI with Tailwind CSS across all portals.',
-    'Added form validation on both the frontend and the backend.',
+    'Built the farmer mobile app in React Native (Expo) and moved it to a progressive web app (PWA), and built the delivery partner PWA for EGE Agritech, an agricultural supply-chain platform.',
+    'Built the admin user management pages and the matching API endpoints for admin, inventory, logistics and delivery, with Express and Prisma.',
+    'Fixed network issues in the worker app and resolved frontend audit, SEO and accessibility issues across the apps.',
   ],
   shots: [{ src: '/assets/certs/mct-internship.webp', caption: 'Internship completion letter, MCT IT Solutions' }],
-  tech: 'React 19, TypeScript, Node.js, Express.js, MySQL, Prisma, JWT, Tailwind CSS, Socket.IO',
-  repo: 'https://github.com/Urjagajera/EGE-agritech',
+  tech: 'React, React Native (Expo), TypeScript, Tailwind CSS, Node.js, Express, Prisma, MySQL, Socket.IO',
 };
 
 export const PROJECTS = [

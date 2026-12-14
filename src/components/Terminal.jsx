@@ -100,7 +100,7 @@ function run(raw, ctx) {
           <div className="t-h">Why hire me?</div>
           <ul className="t-list">
             <li>I finish things: {R.PROJECTS.length} projects built, several live.</li>
-            <li>Internship experience leading a frontend in a 4-member team.</li>
+            <li>Internship experience building mobile and web apps in a 4-member team.</li>
             <li>{R.CODING_PROFILES[0][0]} problems on CodeChef and a 2nd prize at CHAOS2COMMIT.</li>
           </ul>
           <div>Say hi: <A href={`mailto:${R.CONTACT.email}?subject=Internship%20opportunity`}>{R.CONTACT.email}</A></div>

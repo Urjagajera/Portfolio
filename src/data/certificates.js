@@ -19,7 +19,7 @@ export const CERTS = [
     title: 'Industry Internship: React & Node.js', by: 'MCT IT Solutions Pvt. Ltd., Ahmedabad', date: '12 May to 12 June 2026',
     rows: [
       ['Role', 'Software Development Intern, working on project-based learning in React and Node.js under the guidance of Nihal Bhatasna.'],
-      ['What I did', 'Built role-based dashboards for a real agricultural supply-chain platform as part of a 4-person team.'],
+      ['What I did', 'Built the farmer mobile app and its PWA, the delivery partner PWA and the admin user management pages for a real agricultural supply-chain platform, as part of a 4-person team.'],
       ['Feedback', 'Described in the completion letter as diligent, hardworking and inquisitive.'],
     ],
   },
