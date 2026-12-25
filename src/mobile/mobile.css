@@ -21,12 +21,11 @@
 .m-topline a { text-decoration: none; }
 .m-wordmark { width: 100%; height: auto; margin: 16px 0 0; }
 .m-tagline { margin: 6px 0 0; text-align: center; text-transform: uppercase; letter-spacing: .06em; font-size: 15px; }
-.m-headline { margin: 14px 0 0; text-align: center; font-size: 16px; color: #333; }
 .m-status { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
 .m-open { display: inline-flex; align-items: center; gap: 9px; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 14.5px; font-weight: 600; }
 .m-status .visitor-count { font-size: 14px; }
 .m-pills { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 13px 8px; }
-.m-pills .impact-pill { --fy: -5px; font-size: 14px; padding: 6px 12px; gap: 6px; }
+.m-pills .impact-pill { --fy: -4.5px; font-size: 14px; padding: 6px 12px; gap: 6px; }
 .m-pills .impact-pill b { font-size: 15px; }
 .m-hl { background: linear-gradient(transparent 62%, rgba(150,110,230,.45) 62%); }
 .m-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }

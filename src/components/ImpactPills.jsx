@@ -20,7 +20,7 @@ function fallPlan(n, base, spread) {
     fx: Math.round(signed(70, 260)),     // starts off to the side, drifts in
     fr: Math.round(signed(18, 50)),      // spinning while it falls
     tilt: +(rnd(1.8, 3.4) * (i % 2 ? -first : first)).toFixed(1), // resting angle: always opposite to its neighbour
-    ft: rnd(2.3, 3.5).toFixed(2),        // seconds for one drift up, so they never move in step
+    ft: rnd(2.55, 3.85).toFixed(2),        // seconds for one drift up, so they never move in step
   }));
 }
 

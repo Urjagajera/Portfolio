@@ -104,7 +104,6 @@ function Hero({ onQuick }) {
           </span>
         ))}
       </p>
-      <p className="m-headline intro-fade" style={{ '--d': '780ms' }}>{R.HEADLINE}</p>
       <div className="m-status intro-fade" style={{ '--d': '880ms' }}>
         <button type="button" className="m-open" onClick={() => go('contact')}><i className="visitor-dot" aria-hidden="true" />{R.AVAILABILITY} &rarr;</button>
         <VisitorCount />

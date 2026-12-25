@@ -112,7 +112,7 @@ a { color: inherit; }
   animation: var(--float), pillDrop 1.25s calc(var(--intro, 0ms) + var(--d, 0ms)) backwards; }
 .impact-pill.landed { animation: var(--float); }
 /* once landed they hover in the air, each at its own pace; `translate` is separate from the drop and hover transforms */
-@keyframes pillFloat { from { translate: 0 0 } to { translate: 0 var(--fy, -10px) } }
+@keyframes pillFloat { from { translate: 0 0 } to { translate: 0 var(--fy, -9px) } }
 .impact-pill:hover { animation-play-state: paused, running; }
 .impact-pill:hover { background: var(--hc, #fdeb7a); transform: translateY(-5px) rotate(0deg) scale(1.05); box-shadow: 0 4px 6px rgba(50,40,30,.14), 0 16px 26px rgba(50,40,30,.16); }
 .impact-pill.boing { animation: var(--float), pillBoing .5s cubic-bezier(.2,.9,.3,1); }
