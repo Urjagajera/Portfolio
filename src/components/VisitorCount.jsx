@@ -7,19 +7,22 @@ const API = 'https://abacus.jasoncameron.dev';
 const NS = 'folio-k7q2m9';
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$|\.local$/.test(window.location.hostname);
 const KEY = LOCAL ? 'visits-dev' : 'visits';
-// The shown number was restarted at 127 on 25 Dec 2026, when the counter itself stood at 322. New visitors add to it as before.
-const SKIP = LOCAL ? 0 : 322 - 127;
+// The shown number was restarted at 127 on 25 Dec 2026, when the counter itself stood at 324. New visitors add to it as before.
+const SKIP = LOCAL ? 0 : 324 - 127;
 const SEEN = `counted:${NS}:${KEY}`;
 
 const seen = () => { try { return localStorage.getItem(SEEN) === '1'; } catch { return false; } };
 const markSeen = () => { try { localStorage.setItem(SEEN, '1'); } catch { /* private mode: fine */ } };
 
+// Search engines, link previews and Vercel's own screenshots of each new version are not visitors: they only read it.
+const ROBOT = navigator.webdriver || /headless|bot[/-]|crawl|spider|screenshot|lighthouse|preview/i.test(navigator.userAgent);
+
 async function fetchCount() {
-  const first = !seen();
+  const first = !seen() && !ROBOT;
   const res = await fetch(`${API}/${first ? 'hit' : 'get'}/${NS}/${KEY}`);
   if (!res.ok) {
     // the key only exists after its first hit; a returning visitor on a fresh key should create it
-    if (!first && res.status === 404) { markSeen(); const r = await fetch(`${API}/hit/${NS}/${KEY}`); return (await r.json()).value; }
+    if (!first && !ROBOT && res.status === 404) { markSeen(); const r = await fetch(`${API}/hit/${NS}/${KEY}`); return (await r.json()).value; }
     throw new Error(String(res.status));
   }
   const { value } = await res.json();
