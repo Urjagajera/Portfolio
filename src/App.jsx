@@ -1,11 +1,13 @@
-import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { DesignProvider, useDesign } from './lib/design';
 import Tabs from './components/Tabs';
 import Footer from './components/Footer';
 import HomePage from './sections/HomePage';
-import ProjectPage from './sections/ProjectPage';
 import ThemeCord from './components/ThemeCord';
-import Terminal from './components/Terminal';
+import Terminal from './components/TerminalLoader';
+import { lazyPart } from './lib/lazy';
+
+const ProjectPage = lazyPart(() => import('./sections/ProjectPage'));
 
 function Shell() {
   const { z, vh } = useDesign();
@@ -105,12 +107,14 @@ function Shell() {
 
   if (project) {
     return (
-      <ProjectPage
-        id={project}
-        onBack={closeProject}
-        onServices={() => { closeProject(); setTimeout(() => scrollTo('programs'), 100); }}
-        onContact={() => { closeProject(); setTimeout(() => scrollTo('contact'), 100); }}
-      />
+      <Suspense fallback={null}>
+        <ProjectPage
+          id={project}
+          onBack={closeProject}
+          onServices={() => { closeProject(); setTimeout(() => scrollTo('programs'), 100); }}
+          onContact={() => { closeProject(); setTimeout(() => scrollTo('contact'), 100); }}
+        />
+      </Suspense>
     );
   }
 
@@ -135,7 +139,7 @@ function Shell() {
 
 // Below 900px the scaled "desk" design gets too small to read, so phones and small tablets get their own
 // flow layout (loaded on demand, so desktop visitors never download it).
-const MobileSite = lazy(() => import('./mobile/MobileSite'));
+const MobileSite = lazyPart(() => import('./mobile/MobileSite'));
 const MOBILE_MQ = '(max-width: 899px)';
 
 function useIsMobile() {

@@ -1,7 +1,6 @@
 import React from 'react';
 import { ABOUT, ABOUT_TITLE } from '../data/about';
-
-export const ABOUT_HEIGHT = 1440;
+import { ABOUT_HEIGHT } from '../lib/heights';
 
 const Photo = ({ src, w, h, children, style }) => (
   <figure className="photo-print" style={style}>

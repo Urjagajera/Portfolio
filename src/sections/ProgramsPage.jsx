@@ -2,9 +2,7 @@ import React from 'react';
 import { PROGRAMS, BELIEF } from '../data/programs';
 import { TABS } from '../components/Tabs';
 import ThreeWords from '../components/ThreeWords';
-
-// fixed height: later sections keep their place while this one is still loading
-export const PROGRAMS_HEIGHT = 4920;
+import { PROGRAMS_HEIGHT } from '../lib/heights';
 
 const FILLS = TABS.slice(0, 4).map((t) => t.on); // card fills come from the side tabs
 const Rich = ({ parts }) => parts.map(([t, hi], i) => <span key={i} style={hi ? { fontWeight: 700 } : undefined}>{t}</span>);

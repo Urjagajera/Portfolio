@@ -1,17 +1,21 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Header from '../components/Header';
-import Portfolio from '../components/Portfolio';
 import LivingDesk from '../components/LivingDesk';
-import ProgramsPage from './ProgramsPage';
 import Doodle from '../components/Doodle';
 import Wordmark from '../components/Wordmark';
-import AboutPage from './AboutPage';
 import { asset, clamp, easeInOut, useDesign } from '../lib/design';
 import { AVAILABILITY, HEADLINE } from '../data/resume';
 import ImpactPills from '../components/ImpactPills';
-import ContactSection from './ContactSection';
-import QuickView from '../components/QuickView';
 import { INTRO } from '../lib/intro';
+import { ABOUT_HEIGHT, CONTACT_HEIGHT, PROGRAMS_HEIGHT } from '../lib/heights';
+import { LazySection, lazyPart, preloadWhenIdle } from '../lib/lazy';
+
+// everything below the first screen is a separate file, fetched when it is about to be needed
+const Portfolio = lazyPart(() => import('../components/Portfolio'));
+const QuickView = lazyPart(() => import('../components/QuickView'));
+const ProgramsPage = lazyPart(() => import('./ProgramsPage'));
+const AboutPage = lazyPart(() => import('./AboutPage'));
+const ContactSection = lazyPart(() => import('./ContactSection'));
 
 const SCENE_H = 1065;       // height of the painted BROWSE + PC composite
 const ZIN = 1300;           // scroll distance of the zoom into the monitor
@@ -42,7 +46,7 @@ function Hero({ onGo }) {
       <Header />
       <div className="absolute w-full flex items-center justify-center pointer-events-auto select-none" style={{ top: 160 }}>
         <h1 className="m-0 flex items-center justify-center intro-rise" style={{ '--d': '120ms' }}>
-          <Wordmark style={{ width: 1330, height: 'auto' }} />
+          <Wordmark style={{ width: 1300, height: 'auto' }} />
         </h1>
       </div>
       {/* top-right: availability + recruiter shortcut */}
@@ -57,7 +61,7 @@ function Hero({ onGo }) {
           <span className="term-glyph" aria-hidden="true">&gt;<i>_</i></span> terminal
         </button>
       </div>
-      <QuickView open={quick} onClose={closeQuick} />
+      {quick && <Suspense fallback={null}><QuickView open onClose={closeQuick} /></Suspense>}
 
       <p className="absolute w-full text-center m-0 intro-fade" style={{ top: 424, fontSize: 27, '--d': '480ms' }}>{HEADLINE}</p>
       <div className="absolute w-full text-center uppercase flex justify-center items-center" style={{ top: 484, fontSize: 20, gap: 18, letterSpacing: '.08em', color: '#555' }}>
@@ -257,7 +261,11 @@ function Computer({ on, setOn, onOpenProject, onMode }) {
             className="absolute inset-0 flex items-center justify-center"
             style={{ opacity: winOpacity, visibility: winOpacity > 0 ? 'visible' : 'hidden', pointerEvents: winOpacity > 0.5 ? 'auto' : 'none' }}
           >
-            {mountPortfolio && <Portfolio onOpenProject={onOpenProject} fit={fit} onNote={setNoteOpen} onClose={slowScrollToPrograms} />}
+            {mountPortfolio && (
+              <Suspense fallback={<p className="keep-dark" style={{ color: '#ddd', fontSize: 24 }}>Opening my portfolio...</p>}>
+                <Portfolio onOpenProject={onOpenProject} fit={fit} onNote={setNoteOpen} onClose={slowScrollToPrograms} />
+              </Suspense>
+            )}
           </div>
         </div>
       </div>
@@ -296,20 +304,15 @@ function HowDo({ onPrograms }) {
 }
 
 export default function HomePage({ on, setOn, onOpenProject, onMode, onGo }) {
+  useEffect(() => preloadWhenIdle([QuickView, ProgramsPage, AboutPage, ContactSection], INTRO.delay + 3500), []);
   return (
     <>
       <Hero onGo={onGo} />
       <Computer on={on} setOn={setOn} onOpenProject={onOpenProject} onMode={onMode} />
       <HowDo onPrograms={() => onGo('programs')} />
-      <section id="programs">
-        <ProgramsPage />
-      </section>
-      <section id="about">
-        <AboutPage />
-      </section>
-      <section id="contact">
-        <ContactSection />
-      </section>
+      <LazySection id="programs" height={PROGRAMS_HEIGHT} part={ProgramsPage} />
+      <LazySection id="about" height={ABOUT_HEIGHT} part={AboutPage} />
+      <LazySection id="contact" height={CONTACT_HEIGHT} part={ContactSection} />
     </>
   );
 }

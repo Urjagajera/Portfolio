@@ -1,21 +1,23 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import * as R from '../data/resume';
 import { PROGRAMS, BELIEF } from '../data/programs';
 import { ABOUT, ABOUT_TITLE } from '../data/about';
 import { CERTS, CERT_CATEGORIES } from '../data/certificates';
 import { TABS } from '../components/Tabs';
-import QuickView from '../components/QuickView';
 import VisitorCount from '../components/VisitorCount';
 import LoopVideo from '../components/LoopVideo';
 import ThreeWords from '../components/ThreeWords';
 import ProjectBoard from '../components/ProjectBoard';
-import Playground from '../components/Playground';
 import Lightbox from '../components/Lightbox';
 import Wordmark from '../components/Wordmark';
 import { BrandIcon } from '../components/BrandIcons';
 import { useContactForm, honeypotProps } from '../lib/contactForm';
 import ImpactPills from '../components/ImpactPills';
+import { lazyPart } from '../lib/lazy';
 import './mobile.css';
+
+const QuickView = lazyPart(() => import('../components/QuickView'));
+const Playground = lazyPart(() => import('../components/Playground'));
 
 // The phone / small-tablet layout (< 900px wide). Same content as the desktop "desk" site, read from the same
 // data files, but laid out in normal document flow at real CSS pixels so everything is readable and tappable.
@@ -351,7 +353,7 @@ function Details({ open }) {
                 <span>{f.label}</span>
                 <b aria-hidden="true">{isOpen ? '−' : '+'}</b>
               </button>
-              {isOpen && View && <div className="m-folder-body fade-in"><View open={open} /></div>}
+              {isOpen && View && <div className="m-folder-body fade-in"><Suspense fallback={<p className="m-muted">Loading...</p>}><View open={open} /></Suspense></div>}
             </div>
           );
         })}
@@ -465,7 +467,7 @@ export default function MobileSite() {
         <Contact />
       </main>
       <Footer />
-      <QuickView open={quick} onClose={closeQuick} />
+      {quick && <Suspense fallback={null}><QuickView open onClose={closeQuick} /></Suspense>}
       {lb && <Lightbox list={lb.list} i={lb.i} onClose={() => setLb(null)} onGo={(i) => setLb((s) => ({ ...s, i }))} />}
     </div>
   );

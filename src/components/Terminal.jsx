@@ -116,8 +116,8 @@ function run(raw, ctx) {
   }
 }
 
-export default function Terminal() {
-  const [open, setOpen] = useState(false);
+export default function Terminal({ startOpen = false }) {
+  const [open, setOpen] = useState(startOpen);
   const [lines, setLines] = useState([]);
   const [input, setInput] = useState('');
   const [hist, setHist] = useState([]);

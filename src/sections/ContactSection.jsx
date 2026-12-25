@@ -1,8 +1,7 @@
 import React from 'react';
 import { CONTACT, LINKS } from '../data/resume';
 import { useContactForm, honeypotProps } from '../lib/contactForm';
-
-export const CONTACT_HEIGHT = 960;
+import { CONTACT_HEIGHT } from '../lib/heights';
 
 const short = (u) => u.replace(/^https?:\/\/(www\.)?/, '');
 const ROWS = [

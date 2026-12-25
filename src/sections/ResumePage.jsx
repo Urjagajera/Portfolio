@@ -1,11 +1,13 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { Suspense, createContext, useContext, useState } from 'react';
 import * as R from '../data/resume';
 import Lightbox, { LightboxHost } from '../components/Lightbox';
 import { BrandIcon } from '../components/BrandIcons';
 import { TABS } from '../components/Tabs';
 import LoopVideo from '../components/LoopVideo';
-import Playground from '../components/Playground';
 import ProjectBoard from '../components/ProjectBoard';
+import { lazyPart } from '../lib/lazy';
+
+const Playground = lazyPart(() => import('../components/Playground'));
 
 // theme colours (the side tabs): strong `on` + soft `off`
 const THEME = Object.fromEntries(TABS.map((t) => [t.id, { on: t.on, off: t.off }]));
@@ -274,7 +276,7 @@ function PlaygroundPage() {
   return (
     <>
       <Head title="Playground" />
-      <Playground />
+      <Suspense fallback={<P>Loading...</P>}><Playground /></Suspense>
     </>
   );
 }
@@ -343,7 +345,7 @@ function Contact() {
         <>
           <Label style={{ marginTop: 40 }}>GitHub activity (live)</Label>
           <a href={L.github} target="_blank" rel="noreferrer" style={{ display: 'block', border: '1.5px solid #222', borderRadius: 10, padding: 18, background: '#fff' }}>
-            <img src={`https://ghchart.rshah.org/c39bf8/${L.githubUser}`} alt="GitHub contribution chart" onError={() => setChart(false)} style={{ width: '100%', display: 'block' }} />
+            <img src={`https://ghchart.rshah.org/c39bf8/${L.githubUser}`} alt="GitHub contribution chart" loading="lazy" decoding="async" onError={() => setChart(false)} style={{ width: '100%', display: 'block' }} />
           </a>
           <div className="flex items-center justify-between flex-wrap" style={{ gap: 10 }}>
             <div style={{ fontSize: 15, color: '#555', marginTop: 8 }}>Contributions in the last year, loaded live from GitHub.</div>
