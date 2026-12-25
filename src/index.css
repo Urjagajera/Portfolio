@@ -56,7 +56,6 @@ a { color: inherit; }
 .cert-pop { animation: pop .3s cubic-bezier(.2,.9,.3,1) both; }
 
 /* 3D objects cast a soft shadow on the page */
-.obj { filter: drop-shadow(6px 14px 10px rgba(50, 40, 30, .2)); }
 
 /* hover-zoom for draggable stickers */
 .doodle-zoom { transition: transform .35s cubic-bezier(.2,.9,.3,1.3), filter .35s ease; transform-origin: 50% 60%; will-change: transform; }

@@ -66,7 +66,7 @@ export default function ProgramsPage() {
         </div>
         <p className="m-0" style={{ fontSize: 22, lineHeight: '34px', color: '#444' }}>{BELIEF}</p>
       </header>
-      <div style={{ height: 960, paddingTop: 100 }}><ThreeWords /></div>
+      <div style={{ height: 680, paddingTop: 100 }}><ThreeWords /></div>
       <h2 className="font-display" style={{ margin: '0 0 116px', fontSize: 46, lineHeight: '50px', fontWeight: 800, letterSpacing: '-.02em' }}>What I work on</h2>
       <div style={{ height: 4 * (CARD_H + 130) + 330 }}>
         {PROGRAMS.map((p, i) => <Card key={p.id} p={p} i={i} n={PROGRAMS.length} />)}

@@ -17,7 +17,6 @@ export default function ContactSection() {
   return (
     <div style={{ height: CONTACT_HEIGHT, padding: '90px 150px 0', display: 'grid', gridTemplateColumns: '620px 1fr', columnGap: 110, alignItems: 'start' }}>
       <div>
-        <img className="obj" src="/assets/obj/mail.webp" alt="" width="294" height="238" loading="lazy" decoding="async" draggable={false} style={{ width: 170, height: 'auto', display: 'block', marginBottom: 26 }} />
         <h2 className="m-0 font-display" style={{ fontSize: 58, lineHeight: '62px', fontWeight: 800, letterSpacing: '-.02em' }}>Let&rsquo;s talk</h2>
         <p style={{ margin: '18px 0 34px', fontSize: 24, lineHeight: '37px', color: '#444' }}>Have an internship, a project or a question? Send a message and it lands straight in my inbox.</p>
         <dl className="contact-rows">

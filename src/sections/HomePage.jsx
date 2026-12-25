@@ -1,7 +1,6 @@
 import React, { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Header from '../components/Header';
 import LivingDesk from '../components/LivingDesk';
-import Doodle from '../components/Doodle';
 import Wordmark from '../components/Wordmark';
 import { asset, clamp, easeInOut, useDesign } from '../lib/design';
 import { AVAILABILITY, HEADLINE } from '../data/resume';
@@ -74,8 +73,6 @@ function Hero({ onGo }) {
       {/* impact strip: the proof points a recruiter should see first */}
       <ImpactPills className="absolute flex justify-center list-none m-0 p-0" style={{ left: 220, right: 220, top: 566, gap: 14 }} base={650} spread={800} fall={-680} />
       <div className="absolute left-0 w-full pointer-events-none" style={{ bottom: 0, height: 170, zIndex: 1, background: 'linear-gradient(rgba(250,250,248,0), #fafaf8)' }} />
-      <Doodle n="compass" x={150} y={150} w={128} r={-10} intro={700} />
-      <Doodle n="pencil" x={1690} y={450} w={108} r={10} hint="drag me" intro={820} />
     </section>
   );
 }
