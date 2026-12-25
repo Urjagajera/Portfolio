@@ -4,7 +4,7 @@ const MAX_V = 38;     // px per frame (60fps) a throw can reach
 const FRICTION = 0.985;
 const BOUNCE = 0.88;
 
-// A small hand-drawn sticker (public/assets/doodles/<n>.svg), placed in design pixels inside a positioned section.
+// A small 3D object (public/assets/obj/<n>.webp), placed in design pixels inside a positioned section.
 // Every doodle is draggable anywhere inside its section; let go while moving and it keeps gliding, spinning and
 // bouncing off the edges. Pass `hint` (e.g. "drag me") for an optional handwritten label that fades once touched.
 // `src` overrides the doodle file (e.g. a sticker); `zoom` adds a gentle grow-and-lift when the cursor is over it;
@@ -104,14 +104,14 @@ export default function Doodle({ n, src, x, y, w = 120, r = 0, z = 0, hint, zoom
       {/* `intro` (ms): pop in during the opening sequence. It animates this wrapper, never the draggable box,
           so dragging and throwing are unaffected once it has played. */}
       <div className={intro != null ? 'intro-pop' : undefined} style={intro != null ? { '--d': `${intro}ms` } : undefined}>
-      <div className={zoom ? 'doodle-zoom' : undefined}>
-        <img ref={img} src={src || `/assets/doodles/${n}.svg`} alt="" loading={intro != null ? undefined : 'lazy'} decoding="async" draggable={false} className="block w-full" style={{ transform: `rotate(${r}deg)` }} />
+      <div className={`obj ${zoom ? 'doodle-zoom' : ''}`}>
+        <img ref={img} src={src || `/assets/obj/${n}.webp`} alt="" loading={intro != null ? undefined : 'lazy'} decoding="async" draggable={false} className="block w-full" style={{ transform: `rotate(${r}deg)` }} />
       </div>
       {hint && <div
         className="text-center whitespace-nowrap pointer-events-none"
         style={{
-          marginTop: -6, fontSize: Math.max(24, w * 0.22), lineHeight: 1.1, color: '#444',
-          fontFamily: "'Brush Script MT', 'Snell Roundhand', 'Segoe Script', cursive", fontStyle: 'italic',
+          marginTop: 2, fontSize: Math.max(26, w * 0.26), lineHeight: 1, color: '#555',
+          fontFamily: "'Reenie Beanie', cursive",
           opacity: touched ? 0 : 0.9, transition: 'opacity .5s',
         }}
       >

@@ -8,10 +8,10 @@ import Doodle from '../components/Doodle';
 // card fills come from the existing side-tab colours
 // little doodles scattered on each card: [file, x, y, width, rotation]
 const DOODLES = [
-  [['laptop', 130, 612, 140, -6], ['braces', 345, 606, 130, 5], ['sparkles', 1460, 30, 95, 0]],
-  [['robot', 135, 608, 135, -5], ['script', 520, 604, 150, -3], ['sparkles', 1460, 30, 95, 0]],
-  [['pencil', 125, 606, 150, -4], ['script', 350, 610, 150, 4], ['sparkles', 1460, 30, 95, 0]],
-  [['trophy', 125, 610, 125, -5], ['belt', 500, 618, 135, -4], ['sparkles', 1460, 30, 95, 0]],
+  [['laptop', 130, 604, 140, 0]],
+  [['headphones', 130, 604, 130, 0]],
+  [['chart', 130, 600, 125, 0]],
+  [['trophy', 130, 596, 112, 0]],
 ];
 
 const FILLS = TABS.slice(0, 4).map((t) => t.on);

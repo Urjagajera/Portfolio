@@ -4,9 +4,10 @@ import Portfolio from '../components/Portfolio';
 import LivingDesk from '../components/LivingDesk';
 import ProgramsPage from './ProgramsPage';
 import Doodle from '../components/Doodle';
+import Wordmark from '../components/Wordmark';
 import AboutPage from './AboutPage';
 import { asset, clamp, easeInOut, useDesign } from '../lib/design';
-import { AVAILABILITY } from '../data/resume';
+import { AVAILABILITY, HEADLINE } from '../data/resume';
 import ImpactPills from '../components/ImpactPills';
 import { useContactForm, honeypotProps } from '../lib/contactForm';
 import QuickView from '../components/QuickView';
@@ -20,18 +21,14 @@ const S = 5.6;              // final zoom factor (screen fills the viewport)
 const ORIGIN = [945, 620];  // centre of the monitor screen inside the scene
 const BTN = [1000, 825];    // TURN ON position inside the scene
 
-export const HERO_H = 940;
+export const HERO_H = 790;
 export const COMPUTER_H = SCENE_H + ZIN + HOLD + ZOUT;
 
 /* ---------------------------------------------------------------- hero */
 
-const P1 = 'I don’t just believe in words.'.split(' ');
 const TAG_COLORS = ['#4040c4', '#27b31c', '#b4144f']; // project colours from the What I do cards
 
 function Hero({ onGo }) {
-  const [shown, setShown] = useState(0);
-  const [p2, setP2] = useState(0);
-  const { z } = useDesign();
   // the 60-second recruiter view; a link to #60s opens it straight away
   const [quick, setQuick] = useState(() => window.location.hash === '#60s');
   const openQuick = () => { setQuick(true); try { history.replaceState(null, '', '#60s'); } catch { /* ignore */ } };
@@ -40,40 +37,12 @@ function Hero({ onGo }) {
     try { if (window.location.hash === '#60s') history.replaceState(null, '', window.location.pathname + window.location.search); } catch { /* ignore */ }
   }, []);
 
-  // first line types itself in word by word, once the opening sequence has revealed it
-  useEffect(() => {
-    let i = 0, id = 0;
-    const start = setTimeout(() => {
-      id = setInterval(() => { i += 1; setShown(i); if (i >= P1.length) clearInterval(id); }, 170);
-    }, INTRO.delay + 1150);
-    return () => { clearTimeout(start); clearInterval(id); };
-  }, []);
-
-  // second line fades from pale grey to ink as the page scrolls
-  useEffect(() => {
-    let raf = 0;
-    const read = () => { raf = 0; setP2(clamp((window.scrollY / z - 120) / 380)); };
-    const on = () => { if (!raf) raf = requestAnimationFrame(read); };
-    read();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', on); };
-  }, [z]);
-
-  const grey = Math.round(205 - p2 * 190);
   return (
     <section id="home" className="relative grain" style={{ height: HERO_H }}>
       <Header />
-      <div className="absolute w-full flex items-center justify-center pointer-events-auto select-none" style={{ top: 215 }}>
+      <div className="absolute w-full flex items-center justify-center pointer-events-auto select-none" style={{ top: 160 }}>
         <h1 className="m-0 flex items-center justify-center intro-rise" style={{ '--d': '120ms' }}>
-          <img
-            src="/assets/urja_gajera_wordmark.webp"
-            alt="URJA GAJERA"
-            width="1864"
-            height="252"
-            fetchPriority="high"
-            draggable={false}
-            style={{ width: 1260, height: 'auto', display: 'block' }}
-          />
+          <Wordmark style={{ width: 1330, height: 'auto' }} />
         </h1>
       </div>
       {/* top-right: availability + recruiter shortcut */}
@@ -90,7 +59,8 @@ function Hero({ onGo }) {
       </div>
       <QuickView open={quick} onClose={closeQuick} />
 
-      <div className="absolute w-full text-center uppercase flex justify-center items-center" style={{ top: 518, fontSize: 22, gap: 20 }}>
+      <p className="absolute w-full text-center m-0 intro-fade" style={{ top: 424, fontSize: 27, '--d': '480ms' }}>{HEADLINE}</p>
+      <div className="absolute w-full text-center uppercase flex justify-center items-center" style={{ top: 484, fontSize: 20, gap: 18, letterSpacing: '.08em', color: '#555' }}>
         {['Build', '·', 'Create', '·', 'Explore'].map((w, i) => (
           <span key={i} className="intro-word" style={{ '--d': `${560 + i * 75}ms` }}>
             {w === '·' ? w : <span className="tag-word" style={{ display: 'inline-block', '--hc': TAG_COLORS[i / 2] }}>{w}</span>}
@@ -98,20 +68,10 @@ function Hero({ onGo }) {
         ))}
       </div>
       {/* impact strip: the proof points a recruiter should see first */}
-      <ImpactPills className="absolute flex justify-center list-none m-0 p-0" style={{ left: 260, right: 260, top: 574, gap: 12 }} base={650} spread={800} fall={-680} />
-      <p className="absolute m-0 intro-fade" style={{ left: 515, top: 668, width: 440, fontSize: 25, lineHeight: '33px', '--d': '1050ms' }}>
-        {P1.map((w, i) => (
-          <span key={i} style={{ color: i < shown ? '#161616' : '#d2d2d6', transition: 'color .35s' }}>{w} </span>
-        ))}
-      </p>
-      <p className="absolute m-0 intro-fade" style={{ left: 515, top: 712, width: 440, fontSize: 25, lineHeight: '33px', color: `rgb(${grey},${grey},${grey + 4})`, '--d': '1150ms' }}>
-        I believe in words that are <span className="hl-sweep">followed by action</span>.
-      </p>
-      <img src={asset('gummy_yellow.png')} alt="" draggable={false} className="absolute pointer-events-none intro-pop" style={{ left: 1322, top: 700, width: 75, '--d': '1500ms' }} />
-      <Doodle n="compass" x={160} y={120} w={120} r={-8} intro={700} />
-      <Doodle n="cloud" x={1610} y={110} w={170} r={5} intro={820} />
-      <Doodle n="rocket" x={170} y={640} w={150} r={-10} hint="fly me" intro={1250} />
-      <Doodle n="cat" x={1060} y={700} w={120} r={-4} hint="move me" intro={1380} />
+      <ImpactPills className="absolute flex justify-center list-none m-0 p-0" style={{ left: 220, right: 220, top: 566, gap: 14 }} base={650} spread={800} fall={-680} />
+      <div className="absolute left-0 w-full pointer-events-none" style={{ bottom: 0, height: 170, zIndex: 1, background: 'linear-gradient(rgba(250,250,248,0), #fafaf8)' }} />
+      <Doodle n="compass" x={150} y={150} w={128} r={-10} intro={700} />
+      <Doodle n="pencil" x={1690} y={450} w={108} r={10} hint="drag me" intro={820} />
     </section>
   );
 }
@@ -327,8 +287,8 @@ function HowDo({ onPrograms }) {
       <img src={asset('cat.webp')} alt="" loading="lazy" decoding="async" draggable={false} className="absolute" style={{ left: 1592, top: 868, width: 235 }} />
       <Doodle n="magnifier" x={1420} y={380} w={130} r={-8} />
       <Doodle n="palette" x={190} y={800} w={140} r={-6} hint="pull me" />
-      <Doodle n="code" x={1060} y={470} w={100} r={-6} />
-      <Doodle n="daisy" x={800} y={1000} w={110} r={0} />
+      
+      
       <h2 className="absolute m-0 font-semibold" style={{ left: 340, top: 496, width: 900, fontSize: 30, lineHeight: '34px', fontWeight: 600 }}>
         Here are the 4 things that shape<br />how I think, learn and build
       </h2>
@@ -395,9 +355,9 @@ function TealForm() {
         <a href="mailto:urjagajera12@gmail.com" className="absolute font-mono font-bold text-[#111] no-underline" style={{ left: 488, top: 748, fontSize: 25 }}>urjagajera12@gmail.com</a>
       </form>
       <img src={asset('teal_sticker.webp')} alt="" loading="lazy" decoding="async" draggable={false} className="absolute" style={{ left: 1296, top: 571, width: 344 }} />
-      <Doodle n="cloud" x={50} y={170} w={150} r={-5} hint="push me" />
-      <Doodle n="cat" x={930} y={800} w={115} r={4} />
-      <Doodle n="palette" x={1630} y={190} w={130} r={6} />
+      
+      
+      <Doodle n="mail" x={1610} y={190} w={150} r={6} />
     </section>
   );
 }

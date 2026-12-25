@@ -10,9 +10,9 @@ import LoopVideo from '../components/LoopVideo';
 import Playground from '../components/Playground';
 import Lightbox from '../components/Lightbox';
 import Doodle from '../components/Doodle';
+import Wordmark from '../components/Wordmark';
 import { BrandIcon } from '../components/BrandIcons';
 import { useContactForm, honeypotProps } from '../lib/contactForm';
-import { INTRO } from '../lib/intro';
 import ImpactPills from '../components/ImpactPills';
 import './mobile.css';
 
@@ -82,18 +82,9 @@ const SectionHead = ({ kicker, title, color }) => (
 
 /* ---------------------------------------------------------------- hero */
 
-const P1 = 'I don’t just believe in words.'.split(' ');
 const TAG_COLORS = ['#4040c4', '#27b31c', '#b4144f']; // project colours from the What I do cards
 
 function Hero({ onQuick }) {
-  const [shown, setShown] = useState(0);
-  useEffect(() => {
-    let i = 0, id = 0;
-    const start = setTimeout(() => {
-      id = setInterval(() => { i += 1; setShown(i); if (i >= P1.length) clearInterval(id); }, 170);
-    }, INTRO.delay + 1100);
-    return () => { clearTimeout(start); clearInterval(id); };
-  }, []);
   return (
     <section id="m-home" className="m-hero grain">
       <div className="m-topline intro-fade" style={{ '--d': '300ms' }}>
@@ -101,7 +92,7 @@ function Hero({ onQuick }) {
         <a href={R.RESUME_PDF} target="_blank" rel="noreferrer" download className="underline">resume &#8595;</a>
       </div>
       <h1 className="m-0 intro-rise" style={{ '--d': '200ms' }}>
-        <img className="m-wordmark" src="/assets/urja_gajera_wordmark.webp" alt="URJA GAJERA" width="1864" height="252" fetchPriority="high" draggable={false} />
+        <Wordmark className="m-wordmark" />
       </h1>
       <p className="m-tagline">
         {['Build', '·', 'Create', '·', 'Explore'].map((w, i) => (
@@ -116,10 +107,6 @@ function Hero({ onQuick }) {
         <VisitorCount />
       </div>
       <ImpactPills className="m-pills" base={700} spread={800} fall={-460} />
-      <p className="m-motto intro-fade" style={{ '--d': '1250ms' }}>
-        {P1.map((w, i) => <span key={i} style={{ color: i < shown ? '#161616' : '#c9c9cf', transition: 'color .35s' }}>{w} </span>)}
-        <br />I believe in words that are <span className="hl-sweep">followed by action</span>.
-      </p>
       <div className="m-cta intro-fade" style={{ '--d': '1350ms' }}>
         <button type="button" className="m-btn m-btn-dark" onClick={onQuick}>&#9201; 60-second view</button>
         <a className="m-btn" href={R.RESUME_PDF} target="_blank" rel="noreferrer" download>Download resume &#8595;</a>
@@ -127,11 +114,6 @@ function Hero({ onQuick }) {
         <button type="button" className="m-btn m-btn-term" onClick={() => window.dispatchEvent(new Event('open-terminal'))}>
           <span className="term-glyph" aria-hidden="true">&gt;<i>_</i></span> Open my terminal
         </button>
-      </div>
-      <div className="m-play" aria-label="Stickers you can drag">
-        <Doodle n="rocket" x={6} y={10} w={78} r={-10} hint="fly me" intro={1450} />
-        <Doodle n="cat" x={120} y={22} w={70} r={-4} intro={1550} />
-        <Doodle n="compass" x={220} y={8} w={64} r={-8} hint="move me" intro={1650} />
       </div>
     </section>
   );
@@ -445,7 +427,7 @@ function About() {
       <div className="m-play" aria-label="Stickers you can drag">
         <Doodle n="headphones" x={10} y={10} w={74} r={-6} hint="drag me" />
         <Doodle n="book" x={130} y={20} w={70} r={5} />
-        <Doodle n="bulb" x={235} y={12} w={60} r={4} />
+        <Doodle n="belt" x={235} y={18} w={84} r={4} />
       </div>
     </section>
   );

@@ -53,6 +53,9 @@ a { color: inherit; }
 .cert-fade { animation: fadeIn .25s ease both; }
 .cert-pop { animation: pop .3s cubic-bezier(.2,.9,.3,1) both; }
 
+/* 3D objects cast a soft shadow on the page */
+.obj { filter: drop-shadow(6px 14px 10px rgba(50, 40, 30, .2)); }
+
 /* hover-zoom for draggable stickers */
 .doodle-zoom { transition: transform .35s cubic-bezier(.2,.9,.3,1.3), filter .35s ease; transform-origin: 50% 60%; will-change: transform; }
 .doodle-zoom:hover { transform: scale(1.12) translateY(-6px); filter: drop-shadow(0 14px 16px rgba(40,25,10,.22)); }
@@ -102,10 +105,10 @@ a { color: inherit; }
 /* impact pills: each one free-falls from its own random point above the screen at a random moment, bounces
    twice and settles with a slight tilt, like stickers dropped on the desk (values set per pill in ImpactPills.jsx).
    fill-mode backwards: the resting tilt comes from the normal style, so hover can straighten it afterwards. */
-.impact-pill { display: inline-flex; align-items: baseline; gap: 8px; padding: 7px 17px; border: 1.5px solid #141414; border-radius: 999px; background: #fff; font-size: 17px; white-space: nowrap; box-shadow: 3px 3px 0 #141414; cursor: default; user-select: none;
+.impact-pill { display: inline-flex; align-items: baseline; gap: 8px; padding: 7px 17px; border: 1px solid rgba(20,20,20,.16); border-radius: 999px; background: #fff; font-size: 17px; white-space: nowrap; box-shadow: 0 1px 0 #fff inset, 0 2px 3px rgba(50,40,30,.12), 0 8px 16px rgba(50,40,30,.1); cursor: default; user-select: none;
   transform: rotate(var(--tilt, 0deg)); transition: transform .28s cubic-bezier(.2,.9,.3,1.35), background-color .25s ease, box-shadow .25s ease;
   animation: pillDrop 1.25s backwards; animation-delay: calc(var(--intro, 0ms) + var(--d, 0ms)); }
-.impact-pill:hover { background: var(--hc, #fdeb7a); transform: translateY(-5px) rotate(0deg) scale(1.05); box-shadow: 5px 7px 0 #141414; }
+.impact-pill:hover { background: var(--hc, #fdeb7a); transform: translateY(-5px) rotate(0deg) scale(1.05); box-shadow: 0 4px 6px rgba(50,40,30,.14), 0 16px 26px rgba(50,40,30,.16); }
 .impact-pill.boing { animation: pillBoing .5s cubic-bezier(.2,.9,.3,1) !important; }
 @keyframes pillDrop {
   0%   { opacity: 0; transform: translate(var(--fx, 0px), var(--fall, -650px)) rotate(var(--fr, 20deg)); animation-timing-function: cubic-bezier(.5,0,1,.6); }
@@ -133,7 +136,7 @@ a { color: inherit; }
 
 /* top-right hero buttons */
 .hero-cta { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #141414; font-size: 17px; text-decoration: none; transition: transform .2s cubic-bezier(.2,.9,.3,1.2), box-shadow .2s; }
-.hero-cta:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 #141414; }
+.hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(50,40,30,.22); }
 .hero-cta-dark { background: #141414; color: #fff; }
 .hero-cta-quick { background: #c39bf8; color: #141414; font-weight: 600; }
 
@@ -295,8 +298,10 @@ html[data-switching='light']::view-transition-new(root) {
 .theme-cord.is-mobile .theme-cord-hit { padding: 0 6px 4px; }
 .theme-cord.is-mobile .theme-cord-bulb { width: 34px; height: 49px; }
 .theme-cord.is-mobile .theme-cord-hint { right: 40px; top: 22px; font-size: 19px; }
-/* images that are really "ink" (the URJA GAJERA title) flip with the page instead of keeping their colours */
-html[data-theme='dark'] img[src*='wordmark'] { filter: none; }
+/* the URJA GAJERA title has a day and a night version */
+.only-day, .only-night { display: block; }
+html:not([data-theme='dark']) .only-night, html[data-theme='dark'] .only-day { display: none; }
+html[data-theme='dark'] .only-night { filter: brightness(1.22) invert(1) hue-rotate(180deg); }
 /* the study desk at night: the same room with the lights down */
 html[data-theme='dark'] img[src*='/assets/desk/'] { filter: brightness(.6) saturate(.85) invert(1) hue-rotate(180deg); }
 html[data-theme='dark'] .desk-ink { filter: invert(1) hue-rotate(180deg); }

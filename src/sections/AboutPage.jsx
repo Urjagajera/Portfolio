@@ -21,9 +21,6 @@ export default function AboutPage() {
       {img('about_squiggle.jpg', 1480, 1780, 240)}
       <Doodle n="headphones" x={300} y={720} w={130} r={-6} hint="drag me" />
       <Doodle n="book" x={1450} y={1000} w={130} r={5} />
-      <Doodle n="daisy" x={130} y={1350} w={120} />
-      <Doodle n="bulb" x={420} y={2200} w={110} r={4} hint="catch me" />
-      <Doodle n="rocket" x={1380} y={2190} w={140} r={8} />
 
       <MaskWord word="hel" style={{ position: 'absolute', left: 660, top: 290 }} />
 
