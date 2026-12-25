@@ -5,13 +5,14 @@ export const PROGRAMS = [
     id: 'fullstack',
     menu: '1:// FULL-STACK WEB APPS',
     title: 'FULL-STACK WEB APPS',
+    photo: ['/assets/thumbs/schemesetu.webp', 'SchemeSetu, built on my own'],
     tag: 'Got an idea that needs to become a working app?',
     color: '#4040c4',
     hi: '#a5a5ff',
     tone: '#e9e9fb',
     stage: ['idea', 'to deployed'],
     chips: [['React', '#e3edfb'], ['Next.js', '#efe6fa'], ['Node.js', '#e0f5e6'], ['Flask', '#fbe9dd'], ['SQL databases', '#f5f7dc'], ['Vercel', '#dff1f8']],
-    intro: 'I take a project from a rough idea to a working, deployed application: frontend, backend, database and login, built end to end.',
+    intro: 'I build the whole app: frontend, backend, database and login, then put it online.',
     challenges: [
       [['An idea', 1], [' that never leaves the notes app']],
       [['Frontend and backend', 1], [' that do not talk to each other']],
@@ -33,13 +34,14 @@ export const PROGRAMS = [
     id: 'ai',
     menu: '2:// AI-POWERED PRODUCTS',
     title: 'AI-POWERED PRODUCTS',
+    photo: ['/assets/thumbs/nirman.webp', 'Nirman, 2nd prize at CHAOS2COMMIT'],
     tag: 'Want AI that does real work inside your product?',
     color: '#27b31c',
     hi: '#8af07d',
     tone: '#e5f7e2',
     stage: ['prototype', 'to product'],
     chips: [['LangChain', '#f7f8dc'], ['LangGraph', '#e3edfb'], ['Groq', '#fbe9dd'], ['Google Gemini', '#e2f7d9'], ['FastAPI', '#efe0fa'], ['long-term memory', '#e7f7ea']],
-    intro: 'I turn AI from a demo into a feature: assistants with memory, background automation and multi-step workflows that sit inside a real application.',
+    intro: 'I add AI where it helps the person using the app: assistants that remember, tasks pulled out of a chat, answers based on your own files.',
     challenges: [
       [['A chatbot that '], ['forgets', 1], [' everything']],
       [['AI features', 1], [' bolted on, not part of the product']],
@@ -61,13 +63,14 @@ export const PROGRAMS = [
     id: 'data',
     menu: '3:// DASHBOARDS & DATA',
     title: 'DASHBOARDS & DATA',
+    photo: ['/assets/thumbs/nutrifit-charts.webp', 'Progress charts in NutriFit'],
     tag: 'Need numbers people can actually read?',
     color: '#b4144f',
     hi: '#ff86ad',
     tone: '#fbe6ee',
     stage: ['data', 'to dashboard'],
     chips: [['dashboards', '#f7f8dc'], ['role-based portals', '#e9e3fa'], ['Chart.js', '#e3f2fb'], ['Pandas', '#e5f7e2'], ['Matplotlib', '#fbe9dd']],
-    intro: 'I turn raw data and live API responses into dashboards and charts that different kinds of users can understand at a glance.',
+    intro: 'I turn data into pages and charts that are easy to read, with a different view for each kind of user.',
     challenges: [
       [['Data in CSV files', 1], [' that nobody reads']],
       [['One dashboard', 1], [' forced on every kind of user']],
@@ -89,13 +92,14 @@ export const PROGRAMS = [
     id: 'sprint',
     menu: '4:// HACKATHON SPRINTS',
     title: 'HACKATHON SPRINTS',
+    photo: ['/assets/thumbs/me-judges.webp', 'Presenting Nirman to the judges'],
     tag: 'Need a working prototype, fast?',
     color: '#e2621d',
     hi: '#ffab72',
     tone: '#fdeadd',
     stage: ['24 hours', 'with a team'],
     chips: [['rapid prototyping', '#f7f8dc'], ['teamwork', '#e9e3fa'], ['APIs & integration', '#e3f2fb'], ['pitching', '#e5f7e2'], ['leadership', '#fbe9dd']],
-    intro: 'I enjoy building under a deadline. I pick up a role in the team, ship something that works and keep things moving when the path is not clear.',
+    intro: 'I like building under a deadline. I take a role in the team, get something working and keep going when the plan is not clear.',
     challenges: [
       [['A short deadline', 1], [' and a big idea']],
       [['Teammates', 1], [' with different skills to line up']],
@@ -115,12 +119,4 @@ export const PROGRAMS = [
   },
 ];
 
-// "What I aim for" list on the What I do page: [[text, bold?], ...] parts per line, with the underline width (desktop)
-export const AIMS = [
-  [[['Turn ideas into '], ['working apps', 1]], 610],
-  [[['Build AI that is '], ['actually useful', 1]], 690],
-  [[['Make data '], ['easy to read', 1]], 440],
-  [[['Ship '], ['on time', 1], [', as a team']], 400],
-  [[['Keep learning '], ['every project', 1]], 350],
-];
 export const BELIEF = 'For me, saying I will learn something only counts once I have actually built it. That is why my ideas become projects, my notes turn into code, and a hackathon ends with something that really runs, not just a plan.';

@@ -36,20 +36,11 @@ function Metrics({ items }) {
   return <dl className="pb-metrics">{items.map(([v, l]) => <div key={l}><dt>{v}</dt><dd>{l}</dd></div>)}</dl>;
 }
 
-// one project: a summary first, the rest behind three tabs so nobody has to scroll past what they don't need
+// one project, top to bottom in one scroll: video, summary, what I built, how it works, screenshots
 function Detail({ p, open, onOpen }) {
   const shots = p.shots || [];
   const clips = p.videos || (p.video ? [p.video] : []);
-  const tabs = [
-    ['Overview', true],
-    ['What I built', !!(p.points || p.paras)],
-    ['How it works', !!p.diagram],
-    ['Screenshots', shots.length > 0],
-  ].filter(([, on]) => on).map(([t]) => t);
-  const [tab, setTab] = useState('Overview');
-  const i = PROJECTS.indexOf(p);
-  const next = PROJECTS[(i + 1) % PROJECTS.length];
-
+  const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
   return (
     <article className="pb-detail">
       <header>
@@ -63,44 +54,45 @@ function Detail({ p, open, onOpen }) {
           {p.repo && <a href={p.repo} target="_blank" rel="noreferrer">GitHub &#8599;</a>}
         </div>
       </header>
-      <div className="pb-tabs" role="tablist">
-        {tabs.map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>)}
-      </div>
 
-      {tab === 'Overview' && (
-        <div className={`pb-over ${clips.length > 1 ? 'two-clips' : ''}`}>
-          {clips.length > 0 && (
-            <div className={clips.length > 1 ? 'pb-clips' : undefined}>
-              {clips.map((v) => <div key={v.src}>{v.label && <h3>{v.label}</h3>}<LoopVideo {...v} /></div>)}
-            </div>
-          )}
-          {!clips.length && p.diagram && (
-            <button type="button" className="pb-pic" onClick={() => open([p.diagram], 0)}><img src={p.diagram.src} alt={p.diagram.caption} loading="lazy" decoding="async" /></button>
-          )}
-          <div>
-            <p className="pb-pitch">{p.pitch}</p>
-            {p.achievement && <p><b>{p.achievement}</b></p>}
-            <Metrics items={p.metrics} />
-            <p className="pb-tech"><b>Built with</b> {p.tech}</p>
-          </div>
+      {clips.length > 0 && (
+        <div className={`pb-clips ${clips.length > 1 ? 'is-pair' : ''}`}>
+          {clips.map((v) => <div key={v.src}>{v.label && <h3>{v.label}</h3>}<LoopVideo {...v} /></div>)}
         </div>
       )}
-      {tab === 'What I built' && (
-        <div className="pb-text">
+
+      <section className="pb-intro">
+        <p className="pb-pitch">{p.pitch}</p>
+        {p.achievement && <p><b>{p.achievement}</b></p>}
+        <Metrics items={p.metrics} />
+        <p className="pb-tech"><b>Built with</b> {p.tech}</p>
+      </section>
+
+      {(p.points || p.paras) && (
+        <section>
+          <h2>What I built</h2>
           {p.role && <p><b>My role:</b> {p.role}</p>}
           {p.paras?.map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
           {p.points && <ul>{p.points.map((t) => <li key={t.slice(0, 24)}>{t}</li>)}</ul>}
-        </div>
+        </section>
       )}
-      {tab === 'How it works' && (
-        <button type="button" className="pb-pic" onClick={() => open([p.diagram], 0)}><img src={p.diagram.src} alt={p.diagram.caption} loading="lazy" decoding="async" /></button>
+
+      {p.diagram && (
+        <section>
+          <h2>How it works</h2>
+          <button type="button" className="pb-pic" onClick={() => open([p.diagram], 0)}><img src={p.diagram.src} alt={p.diagram.caption} width="2000" height="1282" loading="lazy" decoding="async" /></button>
+        </section>
       )}
-      {tab === 'Screenshots' && (
-        <div className="pb-shots">
-          {shots.map((it, k) => (
-            <button key={it.src} type="button" onClick={() => open(shots, k)}><img src={it.src} alt={it.caption} loading="lazy" decoding="async" /><span>{it.caption}</span></button>
-          ))}
-        </div>
+
+      {shots.length > 0 && (
+        <section>
+          <h2>Screenshots</h2>
+          <div className="pb-shots">
+            {shots.map((it, k) => (
+              <button key={it.src} type="button" onClick={() => open(shots, k)}><img src={it.src} alt={it.caption} loading="lazy" decoding="async" /><span>{it.caption}</span></button>
+            ))}
+          </div>
+        </section>
       )}
       <button type="button" className="pb-next" onClick={() => onOpen(next.name)}>Next: <b>{next.name}</b> &rarr;</button>
     </article>

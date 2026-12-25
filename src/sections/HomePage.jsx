@@ -275,40 +275,21 @@ const PROGRAMS = [
 ];
 
 function HowDo({ onPrograms }) {
-  const h = 1258;
-  const CUT = 250; // the painted headline that used to sit above this block was removed
   return (
-    <section id="how-do" className="relative" style={{ height: h - CUT }}>
-      <div className="absolute left-0 w-full" style={{ top: -CUT, height: h }}>
-      <div className="absolute grain" style={{ left: 0, top: CUT, width: 1890, height: h - CUT - 60, background: '#ececeb' }} />
-      <img src={asset('paper_bottom.webp')} alt="" loading="lazy" decoding="async" draggable={false} className="absolute left-0" style={{ top: 1138, width: 1890, height: 120 }} />
-      <img src={asset('dice.png')} alt="" loading="lazy" decoding="async" draggable={false} className="absolute" style={{ left: 245, top: 338, width: 95 }} />
-      <img src={asset('star.webp')} alt="" loading="lazy" decoding="async" draggable={false} className="absolute" style={{ left: 158, top: 426, width: 134 }} />
-      <img src={asset('cat.webp')} alt="" loading="lazy" decoding="async" draggable={false} className="absolute" style={{ left: 1592, top: 868, width: 235 }} />
-      <Doodle n="magnifier" x={1420} y={380} w={130} r={-8} />
-      <Doodle n="palette" x={190} y={800} w={140} r={-6} hint="pull me" />
-      
-      
-      <h2 className="absolute m-0 font-semibold" style={{ left: 340, top: 496, width: 900, fontSize: 30, lineHeight: '34px', fontWeight: 600 }}>
-        Here are the 4 things that shape<br />how I think, learn and build
-      </h2>
-      <div className="absolute" style={{ left: 340, top: 640, width: 1210 }}>
-        {PROGRAMS.map(([a, b], i) => (
-          <button
-            key={a}
-            onClick={onPrograms}
-            className="w-full bg-transparent border-0 text-left"
-            style={{
-              display: 'grid', gridTemplateColumns: '430px 1fr', columnGap: 40, alignItems: 'center',
-              height: 74, padding: 0, fontSize: 28, whiteSpace: 'nowrap',
-              borderBottom: i < PROGRAMS.length - 1 ? '1px solid rgba(0,0,0,.28)' : 'none',
-            }}
-          >
-            <span style={{ fontWeight: 500 }}>{a}</span>
-            <span style={{ textAlign: 'right' }}>{b}</span>
+    <section id="how-do" className="relative" style={{ height: 830, padding: '120px 150px 0', display: 'grid', gridTemplateColumns: '430px 1fr', columnGap: 110, alignContent: 'start' }}>
+      <figure className="photo-print" style={{ transform: 'rotate(-2deg)' }}>
+        <img src="/assets/thumbs/me-prize.webp" alt="Me holding the 2nd prize cheque at CHAOS2COMMIT" width="440" height="440" loading="lazy" decoding="async" draggable={false} />
+        <figcaption>2nd prize at CHAOS2COMMIT 2026</figcaption>
+      </figure>
+      <div>
+        <h2 className="m-0 font-display" style={{ fontSize: 46, lineHeight: '54px', fontWeight: 800, letterSpacing: '-.02em', marginBottom: 34 }}>
+          4 things that shape how I think, learn and build
+        </h2>
+        {PROGRAMS.map(([a, b]) => (
+          <button key={a} type="button" onClick={onPrograms} className="shape-row">
+            <b>{a}</b><span>{b}</span>
           </button>
         ))}
-      </div>
       </div>
     </section>
   );

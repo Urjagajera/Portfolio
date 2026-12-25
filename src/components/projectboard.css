@@ -1,6 +1,6 @@
 /* Projects: overview + one page per project. Sizes are for the desktop window; phones override them below. */
 .pb { --line: rgba(20, 20, 20, .16); --soft: 0 1px 2px rgba(50, 40, 30, .12), 0 10px 22px rgba(50, 40, 30, .1); font-size: 19px; line-height: 1.5; color: #1b1b1b; }
-.pb button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; }
+:where(.pb) button:where(:not(.film-play)) { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; }
 .pb :is(button, a):focus-visible { outline: 3px solid #a97df0; outline-offset: 3px; }
 .pb-title { font-family: Syne, sans-serif; font-size: 58px; line-height: 1; font-weight: 800; letter-spacing: -.02em; margin: 0 0 14px; }
 
@@ -37,27 +37,22 @@
 .pb-links a { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid rgba(20, 20, 20, .4); font-size: 17px; text-decoration: none; transition: transform .2s; }
 .pb-links a:hover { transform: translateY(-2px); }
 .pb-links .is-dark { background: #141414; color: #fff; }
-.pb-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
-.pb-tabs button { padding: 6px 17px; border-radius: 999px; font-size: 17px; background: #f2efe9; }
-.pb-tabs button:hover { background: #e7e2d9; }
-.pb-tabs button[aria-selected='true'] { background: #141414; color: #fff; }
-.pb-over { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 34px; align-items: start; }
-.pb-over.two-clips { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.pb-clips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.two-clips .pb-metrics { grid-template-columns: repeat(3, 1fr); }
+.pb-detail section { margin-top: 44px; }
+.pb-detail section > h2 { font-family: Syne, sans-serif; font-size: 32px; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; margin: 0 0 16px; }
+.pb-detail .pb-intro { margin-top: 26px; }
+.pb-clips.is-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .pb h3 { font-size: 16px; font-weight: 600; margin: 0 0 6px; color: #555; }
-.pb-pitch { font-size: 21px; line-height: 1.45; margin: 0 0 16px; }
+.pb-pitch { font-size: 25px; line-height: 1.42; margin: 0 0 16px !important; }
 .pb-detail p { margin: 0 0 14px; }
-.pb-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 20px; margin: 18px 0; }
+.pb-metrics { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 20px; margin: 24px 0; }
 .pb-metrics div { border-top: 2px solid #141414; padding-top: 7px; }
 .pb-metrics dt { font-family: Syne, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.1; }
 .pb-metrics dd { margin: 2px 0 0; font-size: 16px; line-height: 1.3; color: #555; }
 .pb-tech { font-size: 17px; line-height: 1.5; color: #444; }
 .pb-tech b { display: block; color: #141414; }
-.pb-text { max-width: 900px; }
-.pb-text ul { margin: 0; padding: 0; list-style: none; }
-.pb-text li { padding: 11px 0; border-top: 1px solid var(--line); }
-.pb-text li:first-child { border-top: 0; padding-top: 0; }
+.pb-detail ul { margin: 0; padding: 0; list-style: none; }
+.pb-detail li { padding: 11px 0; border-top: 1px solid var(--line); }
+.pb-detail li:first-child { border-top: 0; padding-top: 0; }
 .pb-pic { display: block; width: 100%; cursor: zoom-in !important; }
 .pb-pic img, .pb-shots img { display: block; width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #f4f1ea; }
 .pb-shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -68,7 +63,6 @@
 
 /* phones: same two levels, rows instead of a grid */
 .m-site .pb { font-size: 16px; scroll-margin-top: 112px; }
-.m-site .pb-clips { grid-template-columns: minmax(0, 1fr); }
 .m-site .pb-title { display: none; }
 .m-site .pb-names { position: static; gap: 2px 16px; padding: 8px 0 10px; background: none; }
 .m-site .pb-names button { font-size: 16px; min-height: 34px; }
@@ -88,10 +82,11 @@
 .m-site .pb-detail header p { font-size: 17px; }
 .m-site .pb-detail header small { font-size: 14px; }
 .m-site .pb-links { margin-top: 12px; }
-.m-site .pb-tabs { overflow-x: auto; gap: 6px; margin-right: -14px; padding-right: 14px; scrollbar-width: none; }
-.m-site .pb-tabs button { flex: none; font-size: 15px; padding: 7px 14px; }
-.m-site .pb-over { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.m-site .pb-pitch { font-size: 17px; }
+.m-site .pb-clips.is-pair { grid-template-columns: minmax(0, 1fr); }
+.m-site .pb-detail section { margin-top: 28px; }
+.m-site .pb-detail section > h2 { font-size: 21px; margin-bottom: 10px; }
+.m-site .pb-pitch { font-size: 17.5px; }
+.m-site .pb-metrics { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); gap: 14px 16px; }
 .m-site .pb-metrics dt { font-size: 21px; }
 .m-site .pb-metrics dd, .m-site .pb-tech { font-size: 14.5px; }
 .m-site .pb-shots { grid-template-columns: 1fr; }

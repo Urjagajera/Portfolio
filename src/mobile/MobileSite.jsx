@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import * as R from '../data/resume';
-import { PROGRAMS, AIMS, BELIEF } from '../data/programs';
+import { PROGRAMS, BELIEF } from '../data/programs';
 import { ABOUT, ABOUT_TITLE } from '../data/about';
 import { CERTS, CERT_CATEGORIES } from '../data/certificates';
 import { TABS } from '../components/Tabs';
 import QuickView from '../components/QuickView';
 import VisitorCount from '../components/VisitorCount';
 import LoopVideo from '../components/LoopVideo';
+import ThreeWords from '../components/ThreeWords';
 import ProjectBoard from '../components/ProjectBoard';
 import Playground from '../components/Playground';
 import Lightbox from '../components/Lightbox';
@@ -369,22 +370,18 @@ function WhatIDo() {
       <SectionHead kicker="What I do" title="What I believe" color={COLOR.programs.on} />
       <p className="m-belief">I don’t just believe in words. I believe in words that are <span className="m-hl">followed by action</span>.</p>
       <p className="m-p">{BELIEF}</p>
-      <h3 className="m-h3">What I aim for</h3>
-      <ul className="m-aims">{AIMS.map(([parts], i) => <li key={i}><Rich parts={parts} /></li>)}</ul>
-      <h3 className="m-h3">4 things that shape how I think, learn and build</h3>
+      <ThreeWords />
+      <h3 className="m-h3">What I work on</h3>
       {PROGRAMS.map((p, i) => (
         <article key={p.id} className="m-program grain" style={{ background: fills[i] }}>
-          <div className="m-program-tab">0{i + 1}</div>
           <h4 className="m-program-title">{p.title}</h4>
-          <p className="m-italic">{p.tag}</p>
-          <div className="m-tags">{p.chips.map(([c]) => <span key={c}>{c}</span>)}</div>
           <p className="m-p">{p.intro}</p>
-          <div className="m-label">Where this helps</div>
-          <ul className="m-list">{p.challenges.slice(0, 4).map((c, k) => <li key={k}><Rich parts={c} /></li>)}</ul>
-          <div className="m-label">What I build</div>
-          <ul className="m-list">{p.features.slice(0, 4).map((f) => <li key={f}>{f}</li>)}</ul>
-          <p className="m-p m-small"><Rich parts={p.research} /></p>
-          <div className="m-goals">{p.goals.map((g) => <span key={g}>{g}</span>)}</div>
+          <img className="m-program-photo" src={p.photo[0]} alt={p.photo[1]} loading="lazy" decoding="async" />
+          <div className="m-muted">{p.photo[1]}</div>
+          <h5>What I build</h5>
+          <ul>{p.features.slice(0, 4).map((f) => <li key={f}>{f}</li>)}</ul>
+          <h5>Where I did it</h5>
+          <ul>{p.impact.map((f) => <li key={f}>{f}</li>)}</ul>
         </article>
       ))}
     </section>

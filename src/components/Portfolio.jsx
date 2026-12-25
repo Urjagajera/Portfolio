@@ -144,8 +144,8 @@ function Portfolio({ onOpenProject, fit = 1.155, onNote, onClose }) {
       {sel && sel !== 'r-certificates' && (
         <div
           key={sel}
-          className="absolute fade-in grain"
-          style={{ left: PANEL_L, top: 100, width: PANEL_W, height: 590, background: '#fff', border: '1px solid #222', color: '#111', overflowY: 'auto', overscrollBehavior: 'contain', transition: slide }}
+          className="absolute fade-in"
+          style={{ left: PANEL_L, top: 100, width: PANEL_W, height: 590, background: '#fbfbfa', border: '1px solid #222', color: '#111', overflowY: 'auto', overscrollBehavior: 'contain', transition: slide }}
         >
           <div style={{ zoom: 0.715, padding: '36px 50px 45px' }}>
             <ResumePage id={sel} wide={max} nav={{ onBack: () => setSel(null) }} />

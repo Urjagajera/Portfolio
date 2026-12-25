@@ -1,0 +1,18 @@
+.tw h2 { margin: 0 0 40px; font-family: Syne, sans-serif; font-size: 46px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+.tw-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+.tw article { position: relative; border-radius: 22px; padding: 34px 38px 38px; box-shadow: 0 1px 2px rgba(50, 40, 30, .1), 0 14px 30px rgba(50, 40, 30, .09); }
+.tw-obj { height: 200px; display: flex; align-items: center; }
+.tw-obj img { transition: transform .5s cubic-bezier(.2, .8, .3, 1); transform-origin: 50% 100%; }
+.tw article:hover .tw-obj img { transform: rotate(-5deg) scale(1.05); }
+.tw h3 { margin: 20px 0 14px; font-family: Syne, sans-serif; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+.tw p { margin: 0 0 14px; font-size: 22px; line-height: 33px; color: #2a2a2a; }
+.tw p:last-child { margin: 0; color: #4d4a46; }
+.m-site .tw h2 { font-size: 23px; margin: 34px 0 14px; }
+.m-site .tw-row { grid-template-columns: 1fr; gap: 14px; }
+.m-site .tw article { padding: 18px 20px 20px; border-radius: 18px; }
+.m-site .tw-obj { position: absolute; right: 14px; top: 10px; height: 66px; }
+.m-site .tw-obj img { width: 74px !important; max-height: 66px; object-fit: contain; }
+.m-site .tw h3 { font-size: 27px; margin: 12px 0 24px; }
+.m-site .tw p { font-size: 16px; line-height: 1.5; margin-bottom: 10px; }
+@media (min-width: 600px) { .m-site .tw-row { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .tw-obj img { transition: none; } }
