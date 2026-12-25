@@ -1,12 +1,13 @@
 import React, { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Header from '../components/Header';
 import LivingDesk from '../components/LivingDesk';
+import Doodle from '../components/Doodle';
 import Wordmark from '../components/Wordmark';
 import { asset, clamp, easeInOut, useDesign } from '../lib/design';
 import { AVAILABILITY, HEADLINE } from '../data/resume';
 import ImpactPills from '../components/ImpactPills';
 import { INTRO } from '../lib/intro';
-import { ABOUT_HEIGHT, CONTACT_HEIGHT, PROGRAMS_HEIGHT } from '../lib/heights';
+import { heroHeight, ABOUT_HEIGHT, CONTACT_HEIGHT, programsHeight } from '../lib/heights';
 import { LazySection, lazyPart, preloadWhenIdle } from '../lib/lazy';
 
 // everything below the first screen is a separate file, fetched when it is about to be needed
@@ -24,7 +25,6 @@ const S = 5.6;              // final zoom factor (screen fills the viewport)
 const ORIGIN = [945, 620];  // centre of the monitor screen inside the scene
 const BTN = [1000, 825];    // TURN ON position inside the scene
 
-export const HERO_H = 790;
 export const COMPUTER_H = SCENE_H + ZIN + HOLD + ZOUT;
 
 /* ---------------------------------------------------------------- hero */
@@ -40,10 +40,14 @@ function Hero({ onGo }) {
     try { if (window.location.hash === '#60s') history.replaceState(null, '', window.location.pathname + window.location.search); } catch { /* ignore */ }
   }, []);
 
+  const { vh } = useDesign();
+  const H = heroHeight(vh);
+  const y = Math.round((H - 790) / 2) - 8; // keeps the name block in the middle between the top bar and the desk
+
   return (
-    <section id="home" className="relative grain" style={{ height: HERO_H }}>
+    <section id="home" className="relative grain" style={{ height: H }}>
       <Header />
-      <div className="absolute w-full flex items-center justify-center pointer-events-auto select-none" style={{ top: 160 }}>
+      <div className="absolute w-full flex items-center justify-center pointer-events-auto select-none" style={{ top: 160 + y }}>
         <h1 className="m-0 flex items-center justify-center intro-rise" style={{ '--d': '120ms' }}>
           <Wordmark style={{ width: 1300, height: 'auto' }} />
         </h1>
@@ -62,8 +66,8 @@ function Hero({ onGo }) {
       </div>
       {quick && <Suspense fallback={null}><QuickView open onClose={closeQuick} /></Suspense>}
 
-      <p className="absolute w-full text-center m-0 intro-fade" style={{ top: 424, fontSize: 27, '--d': '480ms' }}>{HEADLINE}</p>
-      <div className="absolute w-full text-center uppercase flex justify-center items-center" style={{ top: 484, fontSize: 20, gap: 18, letterSpacing: '.08em', color: '#555' }}>
+      <p className="absolute w-full text-center m-0 intro-fade" style={{ top: 424 + y, fontSize: 27, '--d': '480ms' }}>{HEADLINE}</p>
+      <div className="absolute w-full text-center uppercase flex justify-center items-center" style={{ top: 484 + y, fontSize: 20, gap: 18, letterSpacing: '.08em', color: '#555' }}>
         {['Build', '·', 'Create', '·', 'Explore'].map((w, i) => (
           <span key={i} className="intro-word" style={{ '--d': `${560 + i * 75}ms` }}>
             {w === '·' ? w : <span className="tag-word" style={{ display: 'inline-block', '--hc': TAG_COLORS[i / 2] }}>{w}</span>}
@@ -71,8 +75,13 @@ function Hero({ onGo }) {
         ))}
       </div>
       {/* impact strip: the proof points a recruiter should see first */}
-      <ImpactPills className="absolute flex justify-center list-none m-0 p-0" style={{ left: 220, right: 220, top: 566, gap: 14 }} base={650} spread={800} fall={-680} />
+      <ImpactPills className="absolute flex justify-center list-none m-0 p-0" style={{ left: 220, right: 220, top: 566 + y, gap: 14 }} base={650} spread={800} fall={-680} />
       <div className="absolute left-0 w-full pointer-events-none" style={{ bottom: 0, height: 170, zIndex: 1, background: 'linear-gradient(rgba(250,250,248,0), #fafaf8)' }} />
+      {/* flat stickers in the corners: pick one up and throw it */}
+      <Doodle n="compass" x={128} y={150 + y} w={108} r={-8} z={2} intro={700} />
+      <Doodle n="cloud" x={1604} y={236 + y} w={150} r={5} z={2} intro={820} />
+      <Doodle n="rocket" x={112} y={474 + y} w={118} r={-10} z={2} hint="drag me" intro={1050} />
+      <Doodle n="cat" x={1672} y={500 + y} w={104} r={-4} z={2} intro={1180} />
     </section>
   );
 }
@@ -122,7 +131,7 @@ function ClockHands() {
 
 /* ------------------------------------------------ computer + portfolio */
 
-function Computer({ on, setOn, onOpenProject, onMode }) {
+function Computer({ on, setOn, onOpenProject, onMode, travelling }) {
   const { z, vh } = useDesign();
   const outer = useRef(null);
   const [r, setR] = useState(-1);
@@ -173,6 +182,7 @@ function Computer({ on, setOn, onOpenProject, onMode }) {
   useEffect(() => {
     let last = window.scrollY, dir = 1, t = 0;
     const settle = () => {
+      if (travelling?.current) return; // a tab jump is passing through
       const rr = window.scrollY / z - pinStart();
       const pp = rr / ZIN, qq = (rr - ZIN - HOLD) / ZOUT;
       let to = null;
@@ -300,14 +310,15 @@ function HowDo({ onPrograms }) {
   );
 }
 
-export default function HomePage({ on, setOn, onOpenProject, onMode, onGo }) {
+export default function HomePage({ on, setOn, onOpenProject, onMode, onGo, travelling }) {
+  const { vh } = useDesign();
   useEffect(() => preloadWhenIdle([QuickView, ProgramsPage, AboutPage, ContactSection], INTRO.delay + 3500), []);
   return (
     <>
       <Hero onGo={onGo} />
-      <Computer on={on} setOn={setOn} onOpenProject={onOpenProject} onMode={onMode} />
+      <Computer on={on} setOn={setOn} onOpenProject={onOpenProject} onMode={onMode} travelling={travelling} />
       <HowDo onPrograms={() => onGo('programs')} />
-      <LazySection id="programs" height={PROGRAMS_HEIGHT} part={ProgramsPage} />
+      <LazySection id="programs" height={programsHeight(vh)} part={ProgramsPage} />
       <LazySection id="about" height={ABOUT_HEIGHT} part={AboutPage} />
       <LazySection id="contact" height={CONTACT_HEIGHT} part={ContactSection} />
     </>

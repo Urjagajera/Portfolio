@@ -307,7 +307,7 @@ function ContactLinks({ dark }) {
   const items = [
     ['Email', R.CONTACT.email, `mailto:${R.CONTACT.email}`],
     ['Phone', R.CONTACT.phone, `tel:${R.CONTACT.phone.replace(/\s/g, '')}`],
-    ['LinkedIn', 'urja-gajera', L.linkedin],
+    ['LinkedIn', 'urja-gajera-ln', L.linkedin],
     ['GitHub', L.githubUser, L.github],
     ['CodeChef', 'urja07', L.codechef],
     ['Codolio', L.codolioUser, L.codolio],

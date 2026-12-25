@@ -1,18 +1,19 @@
 .tw { text-align: center; }
-.tw h2 { margin: 0 0 40px; font-family: Syne, sans-serif; font-size: 46px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+.tw h2 { margin: 0 0 24px; font-family: Syne, sans-serif; font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
 .tw-row { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(20, 20, 20, .2); border-bottom: 1px solid rgba(20, 20, 20, .2); }
-.tw article { padding: 38px 50px 40px; border-left: 1px solid rgba(20, 20, 20, .2); }
+.tw article { padding: 24px 42px 26px; border-left: 1px solid rgba(20, 20, 20, .2); }
 .tw article:first-child { border-left: 0; }
-.tw-obj { height: 72px; display: flex; align-items: center; justify-content: center; }
-.tw-obj img { width: 84px; height: 72px; object-fit: contain; }
-.tw h3 { margin: 16px 0 16px; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -.01em; }
-.tw p { margin: 0 0 14px; font-size: 22px; line-height: 33px; color: #2a2a2a; text-wrap: balance; }
+.tw-obj { height: 62px; display: flex; align-items: center; justify-content: center; }
+.tw-obj img { width: 76px; height: 62px; object-fit: contain; }
+.tw h3 { margin: 10px 0 10px; font-size: 29px; line-height: 36px; font-weight: 700; letter-spacing: -.01em; }
+.tw p { margin: 0 0 10px; font-size: 21px; line-height: 30px; color: #2a2a2a; text-wrap: balance; }
 .tw p:last-child { margin: 0; color: #555; }
 .m-site .tw h2 { font-size: 23px; margin: 34px 0 14px; }
 .m-site .tw-row { grid-template-columns: 1fr; }
-.m-site .tw article { padding: 20px 6px 22px; border-left: 0; border-top: 1px solid rgba(20, 20, 20, .2); }
+.m-site .tw article { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 10px; padding: 14px 0 15px; border-left: 0; border-top: 1px solid rgba(20, 20, 20, .2); }
 .m-site .tw article:first-child { border-top: 0; }
-.m-site .tw-obj { height: 48px; }
-.m-site .tw-obj img { width: 56px; height: 48px; }
-.m-site .tw h3 { font-size: 20px; line-height: 26px; margin: 8px 0 8px; }
-.m-site .tw p { font-size: 16px; line-height: 1.5; margin-bottom: 8px; }
+.m-site .tw article p { flex: 0 0 100%; }
+.m-site .tw-obj { height: 34px; }
+.m-site .tw-obj img { width: 42px; height: 34px; }
+.m-site .tw h3 { font-size: 20px; line-height: 26px; margin: 0; }
+.m-site .tw p { font-size: 15.5px; line-height: 1.42; margin: 6px 0 0; }

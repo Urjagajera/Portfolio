@@ -20,6 +20,28 @@ function Shell() {
   const isAutoScrolling = useRef(false);
   const autoScrollTimer = useRef(null);
   const syncTab = useRef(() => {});
+  const goal = useRef(null); // where a clicked tab is heading: { top, tries }
+  // The page stopped moving during a tab jump. On a slow computer that can happen half-way, so finish the trip.
+  const arrive = useRef(() => {
+    const g = goal.current;
+    const end = document.documentElement.scrollHeight - window.innerHeight;
+    if (g && g.tries > 0 && Math.abs(window.scrollY - Math.min(g.top, end)) > 6) {
+      g.tries -= 1;
+      window.scrollTo({ top: g.top, behavior: 'smooth' });
+      autoScrollTimer.current = setTimeout(() => arrive.current(), 1000);
+      return;
+    }
+    goal.current = null;
+    isAutoScrolling.current = false;
+    syncTab.current();
+  });
+  // the visitor scrolling by hand always wins over a tab jump
+  useEffect(() => {
+    const mine = () => { goal.current = null; if (isAutoScrolling.current) { isAutoScrolling.current = false; clearTimeout(autoScrollTimer.current); } };
+    window.addEventListener('wheel', mine, { passive: true });
+    window.addEventListener('touchmove', mine, { passive: true });
+    return () => { window.removeEventListener('wheel', mine); window.removeEventListener('touchmove', mine); };
+  }, []);
 
   // Scroll spy to update active tab when scrolling manually
   useEffect(() => {
@@ -29,7 +51,7 @@ function Shell() {
       // a clicked tab stays lit while the page travels there; tracking resumes once the scroll has come to rest
       if (isAutoScrolling.current) {
         clearTimeout(autoScrollTimer.current);
-        autoScrollTimer.current = setTimeout(() => { isAutoScrolling.current = false; syncTab.current(); }, 250);
+        autoScrollTimer.current = setTimeout(() => arrive.current(), 250);
         return;
       }
       if (mode === 'portfolio') {
@@ -77,26 +99,24 @@ function Shell() {
     setActiveTab(id);
     isAutoScrolling.current = true;
     clearTimeout(autoScrollTimer.current);
-    autoScrollTimer.current = setTimeout(() => {
-      isAutoScrolling.current = false;
-      syncTab.current();
-    }, 1000);
+    autoScrollTimer.current = setTimeout(() => arrive.current(), 1000);
+    const travel = (top) => { goal.current = { top, tries: 2 }; window.scrollTo({ top, behavior: 'smooth' }); };
 
     if (id === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      travel(0);
     } else if (id === 'portfolio') {
       setComputerOn(true);
       const el = document.getElementById('portfolio');
       if (el) {
         const top = (el.getBoundingClientRect().top + window.scrollY) / z;
         const target = (top + 1065 - vh + 1300 + 20) * z;
-        window.scrollTo({ top: target, behavior: 'smooth' });
+        travel(target);
       }
     } else {
       const el = document.getElementById(id);
       if (el) {
         const top = el.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top, behavior: 'smooth' });
+        travel(top);
       }
     }
   }, [project, z, vh]);
@@ -138,6 +158,7 @@ function Shell() {
           onOpenProject={openProject}
           onMode={setMode}
           onGo={scrollTo}
+          travelling={isAutoScrolling}
         />
       </main>
       <Footer ref={footerRef} />

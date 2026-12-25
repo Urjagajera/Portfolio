@@ -1,36 +1,22 @@
 import React from 'react';
-import { CONTACT, LINKS } from '../data/resume';
 import { useContactForm, honeypotProps } from '../lib/contactForm';
 import { CONTACT_HEIGHT } from '../lib/heights';
 
-const short = (u) => u.replace(/^https?:\/\/(www\.)?/, '');
-const ROWS = [
-  ['Email', CONTACT.email, `mailto:${CONTACT.email}`],
-  ['Phone', CONTACT.phone, `tel:${CONTACT.phone.replace(/\s/g, '')}`],
-  ['LinkedIn', short(LINKS.linkedin), LINKS.linkedin],
-  ['GitHub', short(LINKS.github), LINKS.github],
-  ['CodeChef', short(LINKS.codechef), LINKS.codechef],
-];
 
 export default function ContactSection() {
   const { f, set, status, submit, mailto, btnText } = useContactForm();
   return (
-    <div style={{ height: CONTACT_HEIGHT, padding: '90px 150px 0', display: 'grid', gridTemplateColumns: '620px 1fr', columnGap: 110, alignItems: 'start' }}>
-      <div>
-        <h2 className="m-0 font-display" style={{ fontSize: 58, lineHeight: '62px', fontWeight: 800, letterSpacing: '-.02em' }}>Let&rsquo;s talk</h2>
-        <p style={{ margin: '18px 0 34px', fontSize: 24, lineHeight: '37px', color: '#444' }}>Have an internship, a project or a question? Send a message and it lands straight in my inbox.</p>
-        <dl className="contact-rows">
-          {ROWS.map(([k, v, href]) => (
-            <div key={k}><dt>{k}</dt><dd><a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{v}</a></dd></div>
-          ))}
-        </dl>
-      </div>
+    <div style={{ height: CONTACT_HEIGHT, padding: '100px 0 0', textAlign: 'center' }}>
+      <h2 className="m-0 font-display" style={{ fontSize: 58, lineHeight: '62px', fontWeight: 800, letterSpacing: '-.02em' }}>Let&rsquo;s talk</h2>
+      <p style={{ margin: '16px 0 44px', fontSize: 24, lineHeight: '37px', color: '#444' }}>Have an internship, a project or a question? Send a message and it lands straight in my inbox.</p>
 
       <form onSubmit={submit} className="contact-form grain">
         <input {...honeypotProps} />
-        <label htmlFor="cf-name">Name *</label>
-        <input id="cf-name" name="name" required autoComplete="name" value={f.name} onChange={set('name')} placeholder="Your name" />
-        <div className="contact-two">
+        <div className="contact-three">
+          <div>
+            <label htmlFor="cf-name">Name *</label>
+            <input id="cf-name" name="name" required autoComplete="name" value={f.name} onChange={set('name')} placeholder="Your name" />
+          </div>
           <div>
             <label htmlFor="cf-email">Email *</label>
             <input id="cf-email" name="email" required type="email" autoComplete="email" value={f.email} onChange={set('email')} placeholder="you@company.com" />

@@ -2,7 +2,8 @@ import React from 'react';
 import { PROGRAMS, BELIEF } from '../data/programs';
 import { TABS } from '../components/Tabs';
 import ThreeWords from '../components/ThreeWords';
-import { PROGRAMS_HEIGHT } from '../lib/heights';
+import { beliefHeight, programsHeight } from '../lib/heights';
+import { useDesign } from '../lib/design';
 
 const FILLS = TABS.slice(0, 4).map((t) => t.on); // card fills come from the side tabs
 const Rich = ({ parts }) => parts.map(([t, hi], i) => <span key={i} style={hi ? { fontWeight: 700 } : undefined}>{t}</span>);
@@ -10,6 +11,10 @@ const TAB_W = 300;
 const TAB_H = 64;
 const TAB_STEP = 312;
 const CARD_H = 640;
+const CARD_GAP = 130;
+const HEAD_TOP = 36; // where the pinned heading rests, and its line height
+const HEAD_H = 50;
+const CARD_TOP = 180; // cards pin below the heading and their own tab
 
 const List = ({ title, items }) => (
   <div>
@@ -24,7 +29,7 @@ const List = ({ title, items }) => (
 function Card({ p, i, n }) {
   const [src, caption] = p.photo;
   return (
-    <article className="sticky" style={{ top: 95, height: CARD_H, marginBottom: 130, zIndex: i + 1 }}>
+    <article className="sticky" style={{ top: CARD_TOP, height: CARD_H, marginBottom: CARD_GAP, zIndex: i + 1 }}>
       <div
         className="absolute grain flex items-center"
         style={{ right: 60 + (n - 1 - i) * TAB_STEP, top: -TAB_H + 1, width: TAB_W, height: TAB_H, background: FILLS[i], borderRadius: '20px 20px 0 0', fontSize: 19, fontWeight: 600, padding: '0 26px', gap: 12, boxShadow: '0 -6px 14px rgba(50,40,30,.08)', textTransform: 'capitalize' }}
@@ -55,18 +60,25 @@ function Card({ p, i, n }) {
 }
 
 export default function ProgramsPage() {
+  const { vh } = useDesign();
   return (
-    <div style={{ height: PROGRAMS_HEIGHT, padding: '100px 150px 0' }}>
-      <header style={{ height: 385, textAlign: 'center' }}>
-        <p style={{ margin: '0 0 18px', fontSize: 22, lineHeight: '30px', fontWeight: 600, color: '#666' }}>What I believe</p>
-        <h2 className="font-display" style={{ margin: '0 auto', maxWidth: 1280, fontSize: 50, lineHeight: '61px', fontWeight: 800, letterSpacing: '-.02em', textWrap: 'balance' }}>
-          I don&rsquo;t just believe in words. I believe in words that are <span style={{ background: 'linear-gradient(transparent 66%, rgba(150,110,230,.42) 66%)' }}>followed by action</span>.
-        </h2>
-        <p style={{ margin: '26px auto 0', maxWidth: 1000, fontSize: 22, lineHeight: '34px', color: '#444', textWrap: 'balance' }}>{BELIEF}</p>
-      </header>
-      <div style={{ height: 780, paddingTop: 80 }}><ThreeWords /></div>
-      <h2 className="font-display" style={{ margin: '0 0 116px', textAlign: 'center', fontSize: 46, lineHeight: '50px', fontWeight: 800, letterSpacing: '-.02em' }}>What I work on</h2>
-      <div style={{ height: 4 * (CARD_H + 130) + 330 }}>
+    <div style={{ height: programsHeight(vh), padding: '0 150px' }}>
+      {/* exactly one screen tall, whatever the screen: everything here is readable without scrolling */}
+      <div style={{ height: beliefHeight(vh), padding: '34px 0 26px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', justifyContent: 'space-evenly' }}>
+        <header style={{ textAlign: 'center' }}>
+          <p style={{ margin: '0 0 8px', fontSize: 21, lineHeight: '28px', fontWeight: 600, color: '#666' }}>What I believe</p>
+          <h2 className="font-display" style={{ margin: '0 auto', maxWidth: 1400, fontSize: 44, lineHeight: '54px', fontWeight: 800, letterSpacing: '-.02em', textWrap: 'balance' }}>
+            I don&rsquo;t just believe in words. I believe in words that are <span style={{ background: 'linear-gradient(transparent 66%, rgba(150,110,230,.42) 66%)' }}>followed by action</span>.
+          </h2>
+          <p style={{ margin: '16px auto 0', maxWidth: 1300, fontSize: 21, lineHeight: '31px', color: '#444', textWrap: 'balance' }}>{BELIEF}</p>
+        </header>
+        <ThreeWords />
+      </div>
+      {/* the heading stays pinned at the top while the folders slide in under it, and leaves together with them */}
+      <div style={{ position: 'relative', marginTop: 60, paddingTop: CARD_TOP - HEAD_TOP, height: CARD_TOP - HEAD_TOP + PROGRAMS.length * (CARD_H + CARD_GAP) + 330, boxSizing: 'border-box' }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: CARD_TOP + CARD_H + CARD_GAP - HEAD_TOP - HEAD_H, pointerEvents: 'none' }}>
+          <h2 className="sticky font-display" style={{ top: HEAD_TOP, margin: 0, textAlign: 'center', fontSize: 46, lineHeight: `${HEAD_H}px`, fontWeight: 800, letterSpacing: '-.02em' }}>What I work on</h2>
+        </div>
         {PROGRAMS.map((p, i) => <Card key={p.id} p={p} i={i} n={PROGRAMS.length} />)}
       </div>
     </div>

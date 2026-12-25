@@ -9,7 +9,7 @@ export const RESUME_PDF = '/Urja_Gajera_Resume.pdf?v=2026-12-14';
 export const CV_PDF = '/Urja_Gajera_CV.pdf?v=2026-12-14';
 
 export const LINKS = {
-  linkedin: 'https://linkedin.com/in/urja-gajera-a70aa631a',
+  linkedin: 'https://www.linkedin.com/in/urja-gajera-ln/',
   github: 'https://github.com/Urjagajera',
   githubUser: 'Urjagajera',
   codechef: 'https://www.codechef.com/users/urja07',

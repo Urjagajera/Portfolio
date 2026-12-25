@@ -14,11 +14,12 @@ const signed = (a, b) => rnd(a, b) * (Math.random() < 0.5 ? -1 : 1);
 function fallPlan(n, base, spread) {
   const slots = Array.from({ length: n }, (_, i) => base + (spread / n) * i + rnd(0, spread / n));
   for (let i = slots.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [slots[i], slots[j]] = [slots[j], slots[i]]; }
-  return slots.map((d) => ({
+  const first = Math.random() < 0.5 ? 1 : -1;
+  return slots.map((d, i) => ({
     d: Math.round(d),
     fx: Math.round(signed(70, 260)),     // starts off to the side, drifts in
     fr: Math.round(signed(18, 50)),      // spinning while it falls
-    tilt: +signed(1, 3.6).toFixed(1),    // resting angle
+    tilt: +(rnd(1.8, 3.4) * (i % 2 ? -first : first)).toFixed(1), // resting angle: always opposite to its neighbour
     ft: rnd(2.3, 3.5).toFixed(2),        // seconds for one drift up, so they never move in step
   }));
 }

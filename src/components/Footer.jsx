@@ -64,6 +64,8 @@ const Footer = forwardRef(function Footer(_, ref) {
           </div>
           <div style={{ fontSize: 24 }}>
             <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="no-underline hover:underline">{CONTACT.phone}</a>
+            <span aria-hidden="true" style={{ margin: '0 14px', opacity: 0.5 }}>|</span>
+            <a href={`mailto:${CONTACT.email}`} className="no-underline hover:underline">{CONTACT.email}</a>
           </div>
         </div>
       </div>

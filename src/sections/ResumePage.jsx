@@ -297,7 +297,7 @@ function ContactButtons() {
   const items = [
     ['Email', 'Email', R.CONTACT.email, `mailto:${R.CONTACT.email}`, PINK],
     ['Phone', 'Phone', R.CONTACT.phone, `tel:${R.CONTACT.phone.replace(/\s/g, '')}`, YELLOW],
-    ['LinkedIn', 'LinkedIn', 'urja-gajera', L.linkedin, BLUE],
+    ['LinkedIn', 'LinkedIn', 'urja-gajera-ln', L.linkedin, BLUE],
     ['GitHub', 'GitHub', L.githubUser, L.github, PURPLE],
     ['CodeChef', 'CodeChef', 'urja07', L.codechef, CYAN],
     ['Codolio', 'Codolio', L.codolioUser, L.codolio, PINK],
