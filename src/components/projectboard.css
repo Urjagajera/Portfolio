@@ -10,24 +10,25 @@
 .pb-names button[aria-current] { text-decoration: none; border-bottom-color: #a97df0; }
 .pb-names .pb-all { font-weight: 500; text-decoration: none; color: #666; }
 
-.pb-group h2 { font-size: 18px; font-weight: 600; margin: 20px 0 10px; color: #444; }
-.pb-group h2 span { font-weight: 400; color: #888; margin-left: 4px; }
-.pb-grid { display: grid; align-items: start; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
-.pb-grid.is-big { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.pb-card { display: block; cursor: pointer; border-radius: 12px; }
-.pb-cover { border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 10; box-shadow: var(--soft); background: #efece5; transition: transform .3s cubic-bezier(.2, .8, .3, 1), box-shadow .3s; }
-.is-big > .pb-cover { aspect-ratio: 16 / 7.4; }
-.pb-card:hover .pb-cover { transform: translateY(-5px); box-shadow: 0 3px 6px rgba(50, 40, 30, .14), 0 20px 34px rgba(50, 40, 30, .18); }
-.pb-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.pb-cover-type { display: flex; flex-direction: column; justify-content: flex-end; padding: 12px 14px; }
-.pb-cover-type b { font-family: Syne, sans-serif; font-weight: 800; font-size: 25px; line-height: 1; }
-.pb-cover-type span { font-size: 14px; line-height: 1.25; margin-top: 5px; }
-.pb-card-text { padding: 11px 2px 0; }
-.pb-card-text b { display: block; font-family: Syne, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.2; }
-.pb-card-text span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 16px; line-height: 1.35; color: #555; margin-top: 3px; }
-.is-big .pb-card-text { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; }
-.is-big .pb-card-text b { font-size: 27px; }
-.is-big .pb-card-text small { grid-column: 1 / -1; font-size: 16px; color: #7a4fc4; font-weight: 600; margin-top: 2px; }
+.pb-over { display: grid; grid-template-columns: 318px minmax(0, 1fr); gap: 44px; align-items: start; margin-top: 22px; }
+.pb-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.pb-list button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 0 13px; border-top: 1px solid var(--line); cursor: pointer; }
+.pb-row { flex: 1; min-width: 0; color: #8a8780; transition: color .2s, transform .25s cubic-bezier(.2, .8, .3, 1); }
+.pb-row b { display: block; font-size: 23px; line-height: 28px; font-weight: 700; color: #55524d; transition: color .2s; }
+.pb-row small { display: block; font-size: 15.5px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #6d6a64; }
+.pb-list i { font-style: normal; opacity: 0; transition: opacity .2s; }
+.pb-list .is-on .pb-row { transform: translateX(6px); }
+.pb-list .is-on .pb-row b { color: #141414; }
+.pb-list .is-on i { opacity: 1; }
+.pb-mini { display: none; }
+.pb-stage { cursor: pointer; }
+.pb-frame { position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #efece5; box-shadow: var(--soft); }
+.pb-frame > div { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+.pb-frame > .is-on { opacity: 1; }
+.pb-over img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.pb-type { display: grid; place-items: center; width: 100%; height: 100%; font-family: Syne, sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -.02em; }
+.pb-about { margin: 18px 0 8px; font-size: 18px; line-height: 27px; color: #333; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.pb-tag { margin: 0; font-size: 15.5px; line-height: 22px; color: #6d6a64; }
 
 .pb-detail header { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin: 24px 0 16px; }
 .pb-detail h1 { font-family: Syne, sans-serif; font-size: 50px; line-height: 1; font-weight: 800; letter-spacing: -.02em; margin: 0; }
@@ -61,22 +62,23 @@
 .pb-next { display: block; margin: 30px 0 0 auto; font-size: 19px !important; cursor: pointer; }
 .pb-next:hover b { text-decoration: underline; }
 
-/* phones: same two levels, rows instead of a grid */
+/* phones: same two levels; each row has its own small picture */
 .m-site .pb { font-size: 16px; scroll-margin-top: 112px; }
 .m-site .pb-title { display: none; }
 .m-site .pb-names { position: static; gap: 2px 16px; padding: 8px 0 10px; background: none; }
 .m-site .pb-names button { font-size: 16px; min-height: 34px; }
 .m-site .pb-names .pb-all { flex-basis: 100%; }
-.m-site .pb-grid { grid-template-columns: 1fr; gap: 14px; }
-.m-site .pb-card:not(.is-big) { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; }
-.m-site .pb-card:not(.is-big) .pb-card-text { padding: 0; }
-.m-site .pb-card:not(.is-big) .pb-cover-type { padding: 8px 10px; }
-.m-site .pb-card:not(.is-big) .pb-cover-type b { font-size: 17px; }
-.m-site .pb-card:not(.is-big) .pb-cover-type span { display: none; }
-.m-site .pb-card-text span { font-size: 14.5px; }
-.m-site .is-big .pb-card-text { display: block; }
-.m-site .is-big .pb-card-text b { font-size: 22px; }
-.m-site .is-big .pb-card-text small { font-size: 14.5px; }
+.m-site .pb-over { display: block; margin-top: 0; }
+.m-site .pb-stage { display: none; }
+.m-site .pb-list { border-bottom: 0; }
+.m-site .pb-list li:first-child button { border-top: 0; }
+.m-site .pb-list button { padding: 11px 0; }
+.m-site .pb-mini { display: block; flex: none; width: 92px; height: 60px; border-radius: 7px; overflow: hidden; background: #efece5; }
+.m-site .pb-mini .pb-type { font-size: 15px; }
+.m-site .pb-row, .m-site .pb-list .is-on .pb-row { transform: none; }
+.m-site .pb-row b { font-size: 18px; line-height: 23px; color: #141414; }
+.m-site .pb-row small { font-size: 14px; line-height: 19px; white-space: normal; }
+.m-site .pb-list i { opacity: .5; }
 .m-site .pb-detail header { display: block; margin: 16px 0 12px; }
 .m-site .pb-detail h1 { font-size: 32px; }
 .m-site .pb-detail header p { font-size: 17px; }
@@ -90,4 +92,4 @@
 .m-site .pb-metrics dt { font-size: 21px; }
 .m-site .pb-metrics dd, .m-site .pb-tech { font-size: 14.5px; }
 .m-site .pb-shots { grid-template-columns: 1fr; }
-@media (prefers-reduced-motion: reduce) { .pb-cover, .pb-links a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pb-row, .pb-frame > div, .pb-links a { transition: none; } }

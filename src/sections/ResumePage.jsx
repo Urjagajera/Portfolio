@@ -345,7 +345,7 @@ function Contact() {
         <>
           <Label style={{ marginTop: 40 }}>GitHub activity (live)</Label>
           <a href={L.github} target="_blank" rel="noreferrer" style={{ display: 'block', border: '1.5px solid #222', borderRadius: 10, padding: 18, background: '#fff' }}>
-            <img src={`https://ghchart.rshah.org/c39bf8/${L.githubUser}`} alt="GitHub contribution chart" loading="lazy" decoding="async" onError={() => setChart(false)} style={{ width: '100%', display: 'block' }} />
+            <img src={`https://ghchart.rshah.org/6b35c9/${L.githubUser}`} alt="GitHub contribution chart" loading="lazy" decoding="async" onError={() => setChart(false)} style={{ width: '100%', display: 'block' }} />
           </a>
           <div className="flex items-center justify-between flex-wrap" style={{ gap: 10 }}>
             <div style={{ fontSize: 15, color: '#555', marginTop: 8 }}>Contributions in the last year, loaded live from GitHub.</div>
@@ -357,7 +357,7 @@ function Contact() {
       <CodolioActivity user={L.codolioUser} />
       <div className="flex items-center justify-between flex-wrap" style={{ gap: 10 }}>
         <div style={{ fontSize: 15, color: '#555', marginTop: 8 }}>CodeChef, LeetCode and HackerRank submissions, loaded live from Codolio.</div>
-        <ProfileBtn href={L.codolio} c={YELLOW}>View on Codolio</ProfileBtn>
+        <ProfileBtn href={L.codolio} c={PINK}>View on Codolio</ProfileBtn>
       </div>
     </>
   );
@@ -409,8 +409,8 @@ function CodolioActivity({ user }) {
     if (c > 0) { active++; streak++; best = Math.max(best, streak); inYear += c; } else streak = 0;
   }
   const max = Math.max(1, ...cells.map((x) => x.c));
-  // theme ramp: soft yellow → yellow → soft pink → pink
-  const shade = (c) => (c === 0 ? '#ebe6dc' : [YELLOW.off, YELLOW.on, PINK.off, PINK.on][Math.min(3, Math.floor((c / max) * 4))]);
+  // the theme's pink, light to deep: one active day must already stand out from an empty one
+  const shade = (c) => (c === 0 ? '#eeeeee' : ['#f8a5af', PINK.on, '#d13e52', '#8f2438'][Math.min(3, Math.floor(Math.sqrt(c / max) * 4))]);
   const S = 15, G = 3;
   const weeks = Math.ceil(cells.length / 7);
   const total = data.platforms.reduce((a, [, n]) => a + n, 0);

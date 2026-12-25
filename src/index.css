@@ -108,9 +108,14 @@ a { color: inherit; }
    fill-mode backwards: the resting tilt comes from the normal style, so hover can straighten it afterwards. */
 .impact-pill { display: inline-flex; align-items: baseline; gap: 8px; padding: 7px 17px; border: 1px solid rgba(20,20,20,.16); border-radius: 999px; background: #fff; font-size: 17px; white-space: nowrap; box-shadow: 0 1px 0 #fff inset, 0 2px 3px rgba(50,40,30,.12), 0 8px 16px rgba(50,40,30,.1); cursor: default; user-select: none;
   transform: rotate(var(--tilt, 0deg)); transition: transform .28s cubic-bezier(.2,.9,.3,1.35), background-color .25s ease, box-shadow .25s ease;
-  animation: pillDrop 1.25s backwards; animation-delay: calc(var(--intro, 0ms) + var(--d, 0ms)); }
+  --float: pillFloat var(--ft, 3s) ease-in-out calc(var(--intro, 0ms) + var(--d, 0ms) + 1300ms) infinite alternate;
+  animation: var(--float), pillDrop 1.25s calc(var(--intro, 0ms) + var(--d, 0ms)) backwards; }
+.impact-pill.landed { animation: var(--float); }
+/* once landed they hover in the air, each at its own pace; `translate` is separate from the drop and hover transforms */
+@keyframes pillFloat { from { translate: 0 0 } to { translate: 0 var(--fy, -10px) } }
+.impact-pill:hover { animation-play-state: paused, running; }
 .impact-pill:hover { background: var(--hc, #fdeb7a); transform: translateY(-5px) rotate(0deg) scale(1.05); box-shadow: 0 4px 6px rgba(50,40,30,.14), 0 16px 26px rgba(50,40,30,.16); }
-.impact-pill.boing { animation: pillBoing .5s cubic-bezier(.2,.9,.3,1) !important; }
+.impact-pill.boing { animation: var(--float), pillBoing .5s cubic-bezier(.2,.9,.3,1); }
 @keyframes pillDrop {
   0%   { opacity: 0; transform: translate(var(--fx, 0px), var(--fall, -650px)) rotate(var(--fr, 20deg)); animation-timing-function: cubic-bezier(.5,0,1,.6); }
   6%   { opacity: 1; }

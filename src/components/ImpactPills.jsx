@@ -3,7 +3,7 @@ import { IMPACT } from '../data/resume';
 import { TABS } from './Tabs';
 
 // The five impact pills under the name. Each one free-falls from its own random spot above the screen, at its
-// own random moment, spinning, then bounces and settles slightly tilted, so no two visits land the same way.
+// own random moment, spinning, then bounces, settles slightly tilted and keeps floating, so no two visits land the same way.
 // Hovering gives each pill its own theme colour; a click or tap makes it boing.
 const HOVER = TABS.map((t) => t.on); // lavender, yellow, pink, mint, blue: one per pill
 
@@ -19,6 +19,7 @@ function fallPlan(n, base, spread) {
     fx: Math.round(signed(70, 260)),     // starts off to the side, drifts in
     fr: Math.round(signed(18, 50)),      // spinning while it falls
     tilt: +signed(1, 3.6).toFixed(1),    // resting angle
+    ft: rnd(2.3, 3.5).toFixed(2),        // seconds for one drift up, so they never move in step
   }));
 }
 
@@ -37,9 +38,12 @@ export default function ImpactPills({ className = '', style, base = 650, spread 
           key={long}
           className="impact-pill"
           onClick={boing}
-          onAnimationEnd={(e) => { if (e.animationName === 'pillBoing') e.currentTarget.classList.remove('boing'); }}
+          onAnimationEnd={(e) => {
+            if (e.animationName === 'pillBoing') e.currentTarget.classList.remove('boing');
+            if (e.animationName === 'pillDrop') e.currentTarget.classList.add('landed'); // so a click never replays the fall
+          }}
           style={{
-            '--d': `${plan[i].d}ms`, '--fx': `${plan[i].fx}px`, '--fr': `${plan[i].fr}deg`,
+            '--d': `${plan[i].d}ms`, '--fx': `${plan[i].fx}px`, '--fr': `${plan[i].fr}deg`, '--ft': `${plan[i].ft}s`,
             '--tilt': `${plan[i].tilt}deg`, '--fall': `${fall}px`, '--hc': HOVER[i % HOVER.length],
           }}
         >

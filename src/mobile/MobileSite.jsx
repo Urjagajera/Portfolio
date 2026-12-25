@@ -294,7 +294,7 @@ function SummaryContact() {
       <ContactLinks />
       {chart && (
         <a className="m-chart" href={L.github} target="_blank" rel="noreferrer">
-          <img src={`https://ghchart.rshah.org/c39bf8/${L.githubUser}`} alt="GitHub contribution chart" loading="lazy" onError={() => setChart(false)} />
+          <img src={`https://ghchart.rshah.org/6b35c9/${L.githubUser}`} alt="GitHub contribution chart" loading="lazy" onError={() => setChart(false)} />
           <span>GitHub contributions, last 12 months &#8599;</span>
         </a>
       )}

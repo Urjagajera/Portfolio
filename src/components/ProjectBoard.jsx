@@ -3,33 +3,39 @@ import { PROJECTS } from '../data/resume';
 import LoopVideo from './LoopVideo';
 import './projectboard.css';
 
-// Projects, in two levels: one screen with every project (team work first, then solo work), and one short page per
-// project. The row of names under the title is always there, so any project is one click away.
-const TEAM = PROJECTS.filter((p) => p.team);
-const SOLO = PROJECTS.filter((p) => !p.team);
+// Projects, in two levels: a list of every project beside one picture, and one page per project.
+const Cover = ({ p }) => (p.thumb
+  ? <img src={p.thumb} alt="" width="560" height="350" loading="lazy" decoding="async" draggable={false} />
+  : <div className="pb-type" style={{ background: p.cover }}>{p.name}</div>);
 
-function Cover({ p, big }) {
-  if (!p.thumb) return <div className="pb-cover pb-cover-type" style={{ background: p.cover }}><b>{p.name}</b><span>{p.subtitle}</span></div>;
-  return <div className="pb-cover"><img src={p.thumb} alt="" width="560" height="350" loading="lazy" decoding="async" draggable={false} style={big ? undefined : { objectPosition: 'top' }} /></div>;
+// Pointing at a name (or tabbing to it) shows that project on the right; a click opens it. Phones have no pointer, so
+// there each row carries its own small picture instead.
+function Overview({ onOpen }) {
+  const [at, setAt] = useState(PROJECTS[0]);
+  return (
+    <>
+      <h1 className="pb-title">Projects</h1>
+      <div className="pb-over">
+        <ul className="pb-list">
+          {PROJECTS.map((p) => (
+            <li key={p.name}>
+              <button type="button" className={p === at ? 'is-on' : ''} onMouseEnter={() => setAt(p)} onFocus={() => setAt(p)} onClick={() => onOpen(p.name)}>
+                <span className="pb-mini" aria-hidden="true"><Cover p={p} /></span>
+                <span className="pb-row"><b>{p.name}</b><small>{p.subtitle}</small></span>
+                <i aria-hidden="true">&rarr;</i>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="pb-stage" onClick={() => onOpen(at.name)} aria-hidden="true">
+          <div className="pb-frame">{PROJECTS.map((p) => <div key={p.name} className={p === at ? 'is-on' : ''}><Cover p={p} /></div>)}</div>
+          <p className="pb-about">{at.pitch}</p>
+          <p className="pb-tag">{at.team ? `${at.badge} · Team project` : 'Built on my own'}</p>
+        </div>
+      </div>
+    </>
+  );
 }
-
-const Card = ({ p, big, onOpen }) => (
-  <button type="button" className={`pb-card ${big ? 'is-big' : ''}`} onClick={() => onOpen(p.name)}>
-    <Cover p={p} big={big} />
-    <div className="pb-card-text">
-      <b>{p.name}</b>
-      <span>{p.subtitle}</span>
-      {big && <small>{p.badge}</small>}
-    </div>
-  </button>
-);
-
-const Group = ({ title, note, list, big, onOpen }) => (
-  <section className="pb-group">
-    <h2>{title} <span>{note}</span></h2>
-    <div className={`pb-grid ${big ? 'is-big' : ''}`}>{list.map((p) => <Card key={p.name} p={p} big={big} onOpen={onOpen} />)}</div>
-  </section>
-);
 
 function Metrics({ items }) {
   if (!items?.length) return null;
@@ -117,17 +123,15 @@ export default function ProjectBoard({ open }) {
 
   return (
     <div className="pb" ref={root}>
-      {!p && <h1 className="pb-title">Projects</h1>}
-      <nav className="pb-names" aria-label="Projects">
-        {p && <button type="button" className="pb-all" onClick={() => setName(null)}>&larr; All projects</button>}
-        {PROJECTS.map((x) => <button key={x.name} type="button" aria-current={x === p ? 'true' : undefined} onClick={() => setName(x.name)}>{x.name}</button>)}
-      </nav>
-      {p ? <Detail key={p.name} p={p} open={open} onOpen={setName} /> : (
+      {p ? (
         <>
-          <Group title="Built with a team" note={TEAM.length} list={TEAM} big onOpen={setName} />
-          <Group title="Built on my own" note={SOLO.length} list={SOLO} onOpen={setName} />
+          <nav className="pb-names" aria-label="Projects">
+            <button type="button" className="pb-all" onClick={() => setName(null)}>&larr; All projects</button>
+            {PROJECTS.map((x) => <button key={x.name} type="button" aria-current={x === p ? 'true' : undefined} onClick={() => setName(x.name)}>{x.name}</button>)}
+          </nav>
+          <Detail key={p.name} p={p} open={open} onOpen={setName} />
         </>
-      )}
+      ) : <Overview onOpen={setName} />}
     </div>
   );
 }
