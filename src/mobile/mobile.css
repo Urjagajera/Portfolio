@@ -114,6 +114,7 @@
 .m-chart img { display: block; width: 100%; margin-bottom: 6px; }
 
 /* ---------- what I do */
+#m-programs :is(.m-head, .m-belief, .m-belief + .m-p, .m-h3) { text-align: center; text-wrap: balance; }
 .m-belief { font-size: 22px; line-height: 1.4; font-weight: 600; margin: 4px 0 0; }
 .m-program { position: relative; margin-top: 16px; padding: 20px 18px 18px; border-radius: 18px; box-shadow: 0 1px 2px rgba(50,40,30,.1), 0 10px 22px rgba(50,40,30,.1); }
 .m-program-title { font-family: Syne, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.1; letter-spacing: -.02em; margin: 0; }

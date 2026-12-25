@@ -57,17 +57,15 @@ function Card({ p, i, n }) {
 export default function ProgramsPage() {
   return (
     <div style={{ height: PROGRAMS_HEIGHT, padding: '100px 150px 0' }}>
-      <header style={{ display: 'grid', gridTemplateColumns: '1130px 1fr', gap: 60, alignItems: 'end' }}>
-        <div>
-          <p style={{ margin: '0 0 18px', fontSize: 22, fontWeight: 600, color: '#666' }}>What I believe</p>
-          <h2 className="m-0 font-display" style={{ fontSize: 50, lineHeight: '61px', fontWeight: 800, letterSpacing: '-.02em' }}>
-            I don&rsquo;t just believe in words. I believe in words that are <span style={{ background: 'linear-gradient(transparent 66%, rgba(150,110,230,.42) 66%)' }}>followed by action</span>.
-          </h2>
-        </div>
-        <p className="m-0" style={{ fontSize: 22, lineHeight: '34px', color: '#444' }}>{BELIEF}</p>
+      <header style={{ height: 385, textAlign: 'center' }}>
+        <p style={{ margin: '0 0 18px', fontSize: 22, lineHeight: '30px', fontWeight: 600, color: '#666' }}>What I believe</p>
+        <h2 className="font-display" style={{ margin: '0 auto', maxWidth: 1280, fontSize: 50, lineHeight: '61px', fontWeight: 800, letterSpacing: '-.02em', textWrap: 'balance' }}>
+          I don&rsquo;t just believe in words. I believe in words that are <span style={{ background: 'linear-gradient(transparent 66%, rgba(150,110,230,.42) 66%)' }}>followed by action</span>.
+        </h2>
+        <p style={{ margin: '26px auto 0', maxWidth: 1000, fontSize: 22, lineHeight: '34px', color: '#444', textWrap: 'balance' }}>{BELIEF}</p>
       </header>
-      <div style={{ height: 680, paddingTop: 100 }}><ThreeWords /></div>
-      <h2 className="font-display" style={{ margin: '0 0 116px', fontSize: 46, lineHeight: '50px', fontWeight: 800, letterSpacing: '-.02em' }}>What I work on</h2>
+      <div style={{ height: 780, paddingTop: 80 }}><ThreeWords /></div>
+      <h2 className="font-display" style={{ margin: '0 0 116px', textAlign: 'center', fontSize: 46, lineHeight: '50px', fontWeight: 800, letterSpacing: '-.02em' }}>What I work on</h2>
       <div style={{ height: 4 * (CARD_H + 130) + 330 }}>
         {PROGRAMS.map((p, i) => <Card key={p.id} p={p} i={i} n={PROGRAMS.length} />)}
       </div>

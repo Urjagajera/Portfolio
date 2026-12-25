@@ -49,7 +49,10 @@ export default function Tabs({ active, onSelect, dark, footerRef }) {
               background: isActive ? t.on : dark ? t.dark : t.off,
               borderRadius: '0 14px 14px 0',
               writingMode: 'vertical-rl',
-              fontSize: 21, padding: 0, border: 0,
+              fontSize: 21, padding: 0, boxSizing: 'border-box',
+              // the same thin outline as the 60-sec view button; neighbours share one line instead of doubling it
+              border: `1.5px solid ${dark ? 'rgba(255,255,255,.38)' : '#141414'}`, borderLeft: 0,
+              marginTop: i ? -1.5 : 0, position: 'relative', zIndex: isActive ? 1 : 0,
               color: isActive ? '#111' : dark ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.42)',
               transition: 'width .25s cubic-bezier(.2,.9,.3,1), background .3s',
             }}
