@@ -19,17 +19,23 @@ function Shell() {
   const savedScroll = useRef(0);
   const isAutoScrolling = useRef(false);
   const autoScrollTimer = useRef(null);
+  const syncTab = useRef(() => {});
 
   // Scroll spy to update active tab when scrolling manually
   useEffect(() => {
     if (project) return;
 
     const onScroll = () => {
+      // a clicked tab stays lit while the page travels there; tracking resumes once the scroll has come to rest
+      if (isAutoScrolling.current) {
+        clearTimeout(autoScrollTimer.current);
+        autoScrollTimer.current = setTimeout(() => { isAutoScrolling.current = false; syncTab.current(); }, 250);
+        return;
+      }
       if (mode === 'portfolio') {
         setActiveTab('portfolio');
         return;
       }
-      if (isAutoScrolling.current) return;
 
       const sections = [
         { id: 'contact', el: document.getElementById('contact') },
@@ -51,6 +57,7 @@ function Shell() {
       setActiveTab('home');
     };
 
+    syncTab.current = onScroll;
     let raf = 0;
     const onFrame = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); }); };
     window.addEventListener('scroll', onFrame, { passive: true });
@@ -72,6 +79,7 @@ function Shell() {
     clearTimeout(autoScrollTimer.current);
     autoScrollTimer.current = setTimeout(() => {
       isAutoScrolling.current = false;
+      syncTab.current();
     }, 1000);
 
     if (id === 'home') {
