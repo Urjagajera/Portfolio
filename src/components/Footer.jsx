@@ -52,9 +52,6 @@ const Footer = forwardRef(function Footer(_, ref) {
           <div style={{ fontSize: 24, lineHeight: '30px' }}>
             All rights reserved | Urja Gajera 2026
           </div>
-          <div style={{ fontSize: 14, lineHeight: '20px', marginTop: 10, opacity: 0.55 }}>
-            Desk oak photo: <a href="https://commons.wikimedia.org/wiki/File:Oak_Texture_-_5106733699_c1d5b0df29_b.jpg" target="_blank" rel="noreferrer" className="underline">William Warby</a>, CC BY 2.0 · shelf plant photo: <a href="https://commons.wikimedia.org/wiki/File:Aspidistra_01_(fcm).jpg" target="_blank" rel="noreferrer" className="underline">Frank C. Müller</a>, CC BY-SA 2.0
-          </div>
         </div>
         <div className="absolute flex flex-col items-end font-mono text-white" style={{ right: 96, bottom: 62 }}>
           <div className="flex items-center" style={{ gap: 14, marginBottom: 14 }}>

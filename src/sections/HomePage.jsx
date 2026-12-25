@@ -119,19 +119,23 @@ function Hero({ onGo }) {
 
 /* ---------------------------------------- desk backdrop behind the monitor */
 
-// A wooden study desk + wall (public/assets/desk/desk_scene.svg) behind the monitor: corkboard with notes, clock,
-// bookshelf, framed sketch, karate medal and belt, and desk things. browse_scene.webp (keyed out) sits in front of it.
+// My study desk, modelled in 3D and rendered to two images: desk_room.webp (wall, desk and everything on it) and
+// desk_computer.webp (the monitor and keyboard, on a transparent background), which sits in front and zooms.
 function DeskBackdrop({ opacity }) {
   const fade = { WebkitMaskImage: 'linear-gradient(transparent, #000 14%)', maskImage: 'linear-gradient(transparent, #000 14%)' };
+  const [ready, setReady] = useState(false); // the note and clock hands wait for the picture they sit on
   return (
     <div className="absolute pointer-events-none select-none" style={{ left: 0, top: 0, width: 1890, height: SCENE_H, opacity, willChange: 'opacity', ...fade }}>
-      <img src="/assets/desk/desk_scene.webp" alt="" decoding="async" draggable={false} style={{ display: 'block', width: 1890, height: SCENE_H }} />
-      <ClockHands />
+      <img ref={(el) => { if (el?.complete && el.naturalWidth) setReady(true); }} onLoad={() => setReady(true)} src="/assets/desk/desk_room.webp" alt="" decoding="async" draggable={false} style={{ display: 'block', width: 1890, height: SCENE_H }} />
+      {/* written on the blank card taped to the wall */}
+      {ready && <p className="desk-note desk-ink">Every object on this desk has a story.<span>Click one to read it</span></p>}
+      {ready && <ClockHands />}
     </div>
   );
 }
 
-// Live hands for the wall clock painted in desk_scene.svg (face centred at 668,190), in the viewer's local time.
+// Live hands for the wall clock in desk_room.webp, in the viewer's local time.
+const CLOCK = [640, 236]; // centre of its face
 function ClockHands() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
@@ -141,15 +145,16 @@ function ClockHands() {
   const s = now.getSeconds();
   const m = now.getMinutes() + s / 60;
   const h = (now.getHours() % 12) + m / 60;
+  const [cx, cy] = CLOCK;
   const hand = (deg, len, tail, width, color) => (
-    <line x1="668" y1={190 + tail} x2="668" y2={190 - len} stroke={color} strokeWidth={width} strokeLinecap="round" transform={`rotate(${deg} 668 190)`} />
+    <line x1={cx} y1={cy + tail} x2={cx} y2={cy - len} stroke={color} strokeWidth={width} strokeLinecap="round" transform={`rotate(${deg} ${cx} ${cy})`} />
   );
   return (
-    <svg className="absolute" viewBox={`0 0 1890 ${SCENE_H}`} style={{ left: 0, top: 0, width: 1890, height: SCENE_H }} aria-label={now.toLocaleTimeString()}>
-      {hand(h * 30, 28, 4, 5, '#2b2b2b')}
-      {hand(m * 6, 42, 5, 3.5, '#2b2b2b')}
-      {hand(s * 6, 44, 10, 1.8, '#d64a5a')}
-      <circle cx="668" cy="190" r="5" fill="#d64a5a" />
+    <svg className="absolute desk-ink desk-hands" viewBox={`0 0 1890 ${SCENE_H}`} style={{ left: 0, top: 0, width: 1890, height: SCENE_H }} aria-label={now.toLocaleTimeString()}>
+      {hand(h * 30, 34, 6, 5, '#2b2b2b')}
+      {hand(m * 6, 52, 7, 3.4, '#2b2b2b')}
+      {hand(s * 6, 56, 13, 1.6, '#c8402f')}
+      <circle cx={cx} cy={cy} r="4.5" fill="#c8402f" />
     </svg>
   );
 }
@@ -265,7 +270,7 @@ function Computer({ on, setOn, onOpenProject, onMode }) {
       <div className="sticky" style={{ top: (vh - SCENE_H) || 0, height: SCENE_H, width: 1890 }}>
         <div className="absolute inset-0" style={{ transform: `scale(${scale})`, transformOrigin: `${ORIGIN[0]}px ${ORIGIN[1]}px`, willChange: 'transform' }}>
           <DeskBackdrop opacity={Math.max(1 - clamp((p - 0.12) / 0.45), clamp((q - 0.2) / 0.6))} />
-          <img src={asset('browse_scene.webp')} alt="Browse — vintage computer" decoding="async" draggable={false} style={{ position: 'relative', width: 1890, height: SCENE_H, display: 'block' }} />
+          <img src="/assets/desk/desk_computer.webp" alt="My vintage computer" decoding="async" draggable={false} style={{ position: 'relative', width: 1890, height: SCENE_H, display: 'block' }} />
           <LivingDesk active={p < 0.03 || q > 0.97} />
           <div className="absolute left-0 w-full pointer-events-none" style={{ top: 700, height: SCENE_H - 700, background: 'linear-gradient(rgba(250,250,248,0), #fafaf8 70%)', opacity: clamp(q * 2.5) }} />
           {!on && reveal < 0.5 && (

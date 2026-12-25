@@ -36,3 +36,8 @@ All text lives in `src/data/`:
 | `about.js` | About-me paragraphs |
 
 Both the desktop and mobile layouts read from these files, so one edit updates both.
+
+## Credits
+
+- Wood on the 3D desk is made from an [oak photo](https://commons.wikimedia.org/wiki/File:Oak_Texture_-_5106733699_c1d5b0df29_b.jpg) by William Warby, CC BY 2.0 (recoloured).
+- `public/assets/desk/aspidistra*` (older desk, no longer shown): [photo](https://commons.wikimedia.org/wiki/File:Aspidistra_01_(fcm).jpg) by Frank C. Müller, CC BY-SA 2.0.

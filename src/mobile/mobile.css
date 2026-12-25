@@ -143,7 +143,6 @@
 .m-footer { position: relative; margin-top: 40px; background: #191919; color: #fff; border-radius: 26px 26px 0 0; padding: 28px var(--gutter) 34px; font-family: 'Courier Prime', monospace; }
 .m-footer-words { font-weight: 700; font-size: 20px; line-height: 1.5; text-align: right; }
 .m-footer-copy { margin-top: 22px; font-size: 16px; }
-.m-footer-credit { margin-top: 8px; font-size: 12px; opacity: .55; line-height: 1.5; }
 
 @media (min-width: 600px) {
   .m-site { --gutter: 32px; font-size: 17px; }

@@ -486,9 +486,6 @@ function Footer() {
         <b>&gt;_</b> tap to open my terminal
       </button>
       <div className="m-footer-copy">All rights reserved | Urja Gajera 2026</div>
-      <div className="m-footer-credit">
-        Desk oak photo: <a href="https://commons.wikimedia.org/wiki/File:Oak_Texture_-_5106733699_c1d5b0df29_b.jpg" target="_blank" rel="noreferrer" className="underline">William Warby</a>, CC BY 2.0 · shelf plant photo: <a href="https://commons.wikimedia.org/wiki/File:Aspidistra_01_(fcm).jpg" target="_blank" rel="noreferrer" className="underline">Frank C. Müller</a>, CC BY-SA 2.0
-      </div>
     </footer>
   );
 }

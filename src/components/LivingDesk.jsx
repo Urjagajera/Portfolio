@@ -3,7 +3,7 @@ import * as R from '../data/resume';
 
 // The study desk behind the monitor comes alive: every object painted on it is clickable. Hover draws a
 // pencil circle around it; a click pins a taped paper note with that object's story and a small animation.
-// Coordinates are in the 1890 x 1065 scene space (desk_scene.webp is drawn at 1.5x that).
+// Coordinates are in the 1890 x 1065 scene space (desk_room.webp is rendered at 1.5x that; the 3D scene prints them).
 
 const SKILL_SPINES = R.SKILLS.slice(0, 5).map(([group, list]) => [group, list.split(', ').slice(0, 4).join(' · ')]);
 const SPINE_COLORS = ['#c39bf8', '#fdeb7a', '#f4717f', '#9be3ea', '#9db8f6'];
@@ -29,7 +29,7 @@ function Corkboard() {
   const items = [['1300+ CodeChef problems', true], ['ship Strux', true], ['next hackathon', false], ['sketch daily', false]];
   return (
     <>
-      <p>The board above my desk: <b>ship it!</b> (words → action) and <b>learn LangGraph + RAG</b>, both already in my projects.</p>
+      <p>The board above my desk: <b>ship it!</b> (words → action), <b>learn LangGraph + RAG</b>, and the photo from CHAOS2COMMIT, where our team won 2nd prize.</p>
       <ul className="ld-todo">
         {items.map(([t, done], i) => (
           <li key={t} style={{ '--i': i }} className={done ? 'is-done' : ''}><i />{t}</li>
@@ -85,30 +85,37 @@ function Sprout() {
 }
 
 const OBJECTS = [
-  { id: 'cork', x: 180, y: 336, w: 320, h: 291, tag: 'my goals', title: 'What’s pinned up', body: Corkboard },
-  { id: 'clock', x: 600, y: 122, w: 134, h: 134, tag: 'what time is it?', title: 'Two clocks', body: Clock },
-  { id: 'shelf', x: 937, y: 193, w: 226, h: 137, tag: 'my toolkit', title: 'The skills shelf', body: Shelf },
+  { id: 'cork', x: 161, y: 340, w: 364, h: 301, tag: 'my goals', title: 'What’s pinned up', body: Corkboard },
+  { id: 'clock', x: 557, y: 154, w: 164, h: 164, tag: 'what time is it?', title: 'Two clocks', body: Clock },
+  { id: 'shelf', x: 905, y: 181, w: 240, h: 167, tag: 'my toolkit', title: 'The skills shelf', body: Shelf },
   {
-    id: 'trophy', x: 1155, y: 251, w: 88, h: 80, tag: '2nd!', title: '2nd prize, CHAOS2COMMIT 2026',
+    id: 'trophy', x: 1152, y: 231, w: 100, h: 117, tag: '2nd!', title: '2nd prize, CHAOS2COMMIT 2026',
     body: () => (<><Confetti /><p>Our team built <b>Nirman</b>, an AI solution builder that goes from an idea to a deployed app, and won 2nd prize. The network failed and we ran out of API credits right before the presentation. We still shipped.</p></>),
   },
   {
-    id: 'karate', x: 1557, y: 260, w: 139, h: 200, tag: 'osu!', title: 'Wado-kai Karate · Purple belt',
+    id: 'karate', x: 1513, y: 237, w: 242, h: 234, tag: 'osu!', title: 'Wado-kai Karate · Purple belt',
     body: () => (<><div className="ld-kiai" aria-hidden="true">KIAI!</div><p>Karate taught me discipline and how to keep going when something is hard. The same patience I bring to a stubborn bug.</p></>),
   },
   {
-    id: 'books', x: 260, y: 796, w: 273, h: 124, tag: 'the sketchbook', title: 'Sketchbook, Clean Code, Algorithms',
+    id: 'books', x: 163, y: 719, w: 391, h: 217, tag: 'the sketchbook', title: 'Sketchbook, Clean Code, Algorithms',
     body: () => (<><Sketch /><p>I draw hyper-realistic portraits. Drawing taught me to notice small details and keep improving something until it feels right, which is exactly how I write code.</p></>),
   },
   {
-    id: 'plant', x: 1284, y: 700, w: 149, h: 223, tag: 'still growing', title: 'Growing, one commit at a time',
+    id: 'plant', x: 1304, y: 517, w: 178, h: 408, tag: 'still growing', title: 'Growing, one commit at a time',
     body: () => (<><Sprout /><p>{R.CODING_PROFILES[0][0]} problems solved on CodeChef ({R.CODING_PROFILES[1][0]} badge) and counting. I like learning things deeply, then building with them.</p></>),
+  },
+  {
+    id: 'vine', x: 1255, y: 250, w: 140, h: 209, tag: 'branching out', title: 'Always growing a new branch',
+    body: () => (<p>{R.HACKATHON_STATS[0][0]} hackathons so far, from Odoo x CHARUSAT to the Bharatiya Antariksh Hackathon by ISRO. Every one of them pushed me to try something I had not built before.</p>),
+  },
+  {
+    id: 'ball', x: 1532, y: 717, w: 201, h: 199, tag: 'champions!', title: 'Dhyan Chand Cup, basketball',
+    body: () => (<><i className="ld-ball" aria-hidden="true" /><p>We won first place in the inter-institute basketball tournament at CHARUSAT in 2024. I played for my department, CSE - CSPIT.</p></>),
   },
 ];
 
 export default function LivingDesk({ active }) {
   const [open, setOpen] = useState(null);
-  const [tried, setTried] = useState(() => { try { return !!localStorage.getItem('deskTried'); } catch { return true; } });
 
   useEffect(() => { if (!active) setOpen(null); }, [active]);
   useEffect(() => {
@@ -118,20 +125,11 @@ export default function LivingDesk({ active }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const pick = (id) => {
-    setOpen((o) => (o === id ? null : id));
-    if (!tried) { setTried(true); try { localStorage.setItem('deskTried', '1'); } catch { /* fine */ } }
-  };
+  const pick = (id) => setOpen((o) => (o === id ? null : id));
   const obj = OBJECTS.find((o) => o.id === open);
 
   return (
     <div className="ld" style={{ opacity: active ? 1 : 0, pointerEvents: active ? 'auto' : 'none' }} aria-hidden={!active}>
-      {!tried && active && (
-        <div className="ld-hint" aria-hidden="true">
-          psst... everything on this desk is clickable
-          <svg viewBox="0 0 80 50"><path d="M4 6c20 2 40 12 52 34M56 40l-12-4M56 40l2-12" /></svg>
-        </div>
-      )}
       {OBJECTS.map((o) => (
         <button
           key={o.id}
@@ -159,7 +157,7 @@ export default function LivingDesk({ active }) {
           style={{
             left: obj.x < 900 ? obj.x + obj.w + 24 : obj.x - 424,
             // things on the desk top (low in the scene) open their note above them, so it never runs off-screen
-            top: obj.y > 600 ? obj.y - 330 : Math.max(obj.y - 20, 40),
+            top: obj.y > 600 ? obj.y - 330 : Math.max(obj.y - 20, 190),
           }}
         >
           <i className="ld-tape" />

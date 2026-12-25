@@ -298,7 +298,8 @@ html[data-switching='light']::view-transition-new(root) {
 /* images that are really "ink" (the URJA GAJERA title) flip with the page instead of keeping their colours */
 html[data-theme='dark'] img[src*='wordmark'] { filter: none; }
 /* the study desk at night: the same room with the lights down */
-html[data-theme='dark'] :is(img[src*='desk_scene'], img[src*='browse_scene']) { filter: brightness(.6) saturate(.85) invert(1) hue-rotate(180deg); }
+html[data-theme='dark'] img[src*='/assets/desk/'] { filter: brightness(.6) saturate(.85) invert(1) hue-rotate(180deg); }
+html[data-theme='dark'] .desk-ink { filter: invert(1) hue-rotate(180deg); }
 .theme-cord-hint { animation: fadeIn .6s ease 1.2s both, hintOut .8s ease 9s forwards; }
 @keyframes hintOut { to { opacity: 0; visibility: hidden } }
 .theme-cord.is-mobile .theme-cord-hint { display: none; }
@@ -307,7 +308,7 @@ html[data-theme='dark'] :is(.qv-backdrop, .m-sheet-bg, .dark-scrim) { background
 
 /* collage photos with white backgrounds (earphones, paper, pencils, gummies...): in dark mode their near-white
    background turns see-through, so the object sits on the dark page in its real colours */
-html[data-theme='dark'] img[src*='/assets/ref/']:not([src*='browse_scene']):not([src*='desk_scene']) {
+html[data-theme='dark'] img[src*='/assets/ref/'] {
   filter: url(#knock-white) brightness(.9) invert(1) hue-rotate(180deg);
 }
 
@@ -318,13 +319,14 @@ html[data-theme='dark'] img[src*='/assets/ref/']:not([src*='browse_scene']):not(
 .ld-ring { position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible; pointer-events: none; }
 .ld-ring path { fill: none; stroke: #c99a1a; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2400; stroke-dashoffset: 2400; transition: stroke-dashoffset .7s cubic-bezier(.4, 0, .2, 1); }
 .ld-spot:hover .ld-ring path, .ld-spot:focus-visible .ld-ring path, .ld-spot.is-open .ld-ring path { stroke-dashoffset: 0; }
-.ld-tag { position: absolute; left: 50%; top: -42px; transform: translateX(-50%) rotate(-5deg) scale(.6); opacity: 0; white-space: nowrap; font-family: 'Reenie Beanie', 'Gaegu', cursive; font-size: 34px; color: #7a5a00; transition: opacity .25s ease, transform .35s cubic-bezier(.2, .9, .3, 1.5); pointer-events: none; }
+.ld-tag { position: absolute; left: 50%; top: -50px; transform: translateX(-50%) rotate(-5deg) scale(.6); opacity: 0; white-space: nowrap; font-family: 'Reenie Beanie', 'Gaegu', cursive; font-size: 44px; -webkit-text-stroke: .7px; color: #3d2c00; transition: opacity .25s ease, transform .35s cubic-bezier(.2, .9, .3, 1.5); pointer-events: none; }
 .ld-spot:hover .ld-tag, .ld-spot:focus-visible .ld-tag, .ld-spot.is-open .ld-tag { opacity: 1; transform: translateX(-50%) rotate(-5deg) scale(1); }
 
-.ld-hint { position: absolute; left: 150px; top: 250px; font-family: 'Reenie Beanie', 'Gaegu', cursive; font-size: 34px; color: #6b5a3a; transform: rotate(-4deg); animation: fadeIn .8s ease 1s both, ldBob 3s ease-in-out 2s infinite; pointer-events: none; }
-.ld-hint svg { position: absolute; left: 120px; top: 34px; width: 64px; transform: rotate(70deg); }
-.ld-hint path { fill: none; stroke: #6b5a3a; stroke-width: 2.5; stroke-linecap: round; }
-@keyframes ldBob { 0%, 100% { translate: 0 0 } 50% { translate: 0 -6px } }
+.desk-note { position: absolute; left: 190px; top: 203px; width: 310px; height: 112px; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: 'Reenie Beanie', 'Gaegu', cursive; font-size: 39px; line-height: .88; color: #26221c; transform: rotate(-1.6deg); }
+.desk-note span { margin-top: 9px; font-size: 27px; color: #a8452f; }
+.desk-hands { filter: drop-shadow(2px 3px 1.5px rgba(60, 45, 30, .35)); }
+.ld-ball { display: block; width: 46px; height: 46px; margin: 8px auto 0; border-radius: 50%; border: 2.5px solid #141414; background: linear-gradient(#141414, #141414) 50% / 2.5px 100% no-repeat, linear-gradient(#141414, #141414) 50% / 100% 2.5px no-repeat, #e07a3a; animation: ldBounce .55s cubic-bezier(.3, 0, .7, .4) 6 alternate both; }
+@keyframes ldBounce { from { transform: translateY(-20px) rotate(-30deg) } to { transform: translateY(4px) rotate(20deg) } }
 
 .ld-card { position: absolute; width: 400px; padding: 26px 26px 22px; background: #fffdf3; border: 2.5px solid #141414; border-radius: 14px; box-shadow: 7px 7px 0 #141414; font-size: 19px; line-height: 1.45; color: #222; transform-origin: 30% 0; animation: ldIn .5s cubic-bezier(.2, .9, .3, 1.25) both; z-index: 5; }
 @keyframes ldIn { from { opacity: 0; transform: translateY(-14px) rotate(-6deg) scale(.85) } to { opacity: 1; transform: rotate(-1.2deg) } }
@@ -370,7 +372,7 @@ html[data-theme='dark'] img[src*='/assets/ref/']:not([src*='browse_scene']):not(
 .ld-leaf { fill: #5cb85c; stroke: #2f7a3a; stroke-width: 2; transform-box: fill-box; transform-origin: 100% 100%; transform: scale(0); animation: ldLeaf .5s cubic-bezier(.2, .9, .3, 1.6) var(--d) forwards; }
 .ld-leaf:nth-child(3) { transform-origin: 0 100%; }
 @keyframes ldLeaf { to { transform: scale(1) } }
-@media (prefers-reduced-motion: reduce) { .ld-card, .ld-spine, .ld-todo li, .ld-confetti, .ld-kiai, .ld-hint { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ld-card, .ld-spine, .ld-todo li, .ld-confetti, .ld-kiai, .ld-ball { animation: none !important; } }
 
 /* ===================== secret terminal ===================== */
 .term-open { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; padding: 6px 14px; border: 1.5px dashed rgba(255,255,255,.45); border-radius: 10px; background: none; color: #9be3a0; font-family: 'Courier Prime', monospace; font-size: 17px; transition: background-color .2s, border-color .2s; }
