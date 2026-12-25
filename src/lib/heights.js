@@ -6,4 +6,4 @@ export const heroHeight = (vh) => Math.min(960, Math.max(790, vh * 0.88));
 export const beliefHeight = (vh) => Math.max(850, vh);
 export const programsHeight = (vh) => beliefHeight(vh) + 3620;
 export const ABOUT_HEIGHT = 1440;
-export const CONTACT_HEIGHT = 860;
+export const CONTACT_HEIGHT = 880;

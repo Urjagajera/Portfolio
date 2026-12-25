@@ -11,7 +11,7 @@ import ProjectBoard from '../components/ProjectBoard';
 import Lightbox from '../components/Lightbox';
 import Wordmark from '../components/Wordmark';
 import { BrandIcon } from '../components/BrandIcons';
-import { useContactForm, honeypotProps } from '../lib/contactForm';
+import PostcardForm from '../components/PostcardForm';
 import ImpactPills from '../components/ImpactPills';
 import { lazyPart } from '../lib/lazy';
 import './mobile.css';
@@ -405,27 +405,11 @@ function About() {
 }
 
 function Contact() {
-  const { f, set, status, submit, mailto, btnText } = useContactForm();
   return (
     <section id="m-contact" className="m-section">
       <SectionHead kicker="Contact" title="Let’s talk" color={COLOR.contact.on} />
-      <form className="m-form grain" onSubmit={submit}>
-        <input {...honeypotProps} />
-        <p className="m-p">Have an internship, a project or a question? Send a message and it lands straight in my inbox.</p>
-        <label htmlFor="m-cf-name">Name *</label>
-        <input id="m-cf-name" name="name" required autoComplete="name" value={f.name} onChange={set('name')} placeholder="Your name" />
-        <label htmlFor="m-cf-email">Email *</label>
-        <input id="m-cf-email" name="email" type="email" required autoComplete="email" value={f.email} onChange={set('email')} placeholder="you@company.com" />
-        <label htmlFor="m-cf-phone">Phone</label>
-        <input id="m-cf-phone" name="phone" type="tel" autoComplete="tel" value={f.phone} onChange={set('phone')} placeholder="Optional" />
-        <label htmlFor="m-cf-msg">Message *</label>
-        <textarea id="m-cf-msg" name="message" required rows={5} value={f.message} onChange={set('message')} placeholder="Hi Urja, we have an internship opening..." />
-        <button type="submit" className="m-submit" disabled={status === 'sending'} style={{ background: status === 'sent' ? '#2f7d4f' : '#141414' }}>{btnText}</button>
-        <div role="status" aria-live="polite" className="m-form-status">
-          {status === 'sent' && 'Thanks! Your message reached my inbox. I’ll reply soon.'}
-          {status === 'error' && <>Couldn’t send right now. <a href={mailto} className="underline">Email it instead</a>.</>}
-        </div>
-      </form>
+      <p className="m-p">Have an internship, a project or a question? Write me a postcard. It lands straight in my inbox.</p>
+      <PostcardForm id="m-cf" stacked />
     </section>
   );
 }

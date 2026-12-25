@@ -124,17 +124,6 @@
 .m-program ul { list-style: none; margin: 0; padding: 0; font-size: 15.5px; }
 .m-program li { padding: 7px 0; border-top: 1px solid rgba(20,20,20,.2); }
 
-/* ---------- contact form */
-.m-form { position: relative; display: flex; flex-direction: column; background: #a9e2e2; border-radius: 22px; padding: 20px 18px 22px; box-shadow: 0 1px 2px rgba(50,40,30,.1), 0 14px 28px rgba(50,40,30,.12); }
-.m-form label { font-weight: 600; font-size: 16px; margin-top: 14px; }
-.m-form input, .m-form textarea { width: 100%; margin-top: 6px; border: 1px solid rgba(20,60,60,.25); background: rgba(255,255,255,.72); padding: 12px 13px; font: inherit; font-size: 16px; color: #111; border-radius: 11px; outline: none; }
-.m-form textarea { resize: vertical; }
-.m-form :is(input, textarea)::placeholder { color: #5f7373; }
-.m-form :is(input, textarea):focus { background: #fff; box-shadow: 0 0 0 2px #141414; }
-.m-submit { margin-top: 18px; min-height: 50px; border: 0; border-radius: 25px; color: #fff; font-size: 17px; font-weight: 600; transition: background .3s; }
-.m-submit:disabled { opacity: .75; }
-.m-form-status { margin-top: 10px; font-size: 15px; min-height: 1em; }
-
 /* ---------- footer */
 .m-footer { position: relative; margin-top: 40px; background: #191919; color: #fff; border-radius: 26px 26px 0 0; padding: 28px var(--gutter) 34px; font-family: 'Courier Prime', monospace; }
 .m-footer-words { font-weight: 700; font-size: 20px; line-height: 1.5; text-align: right; }

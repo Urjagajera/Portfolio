@@ -454,14 +454,3 @@ html[data-theme='dark'] .term-wrap { background: rgba(236, 236, 232, .45); }
 .shape-row span { color: #4a4a4a; }
 .shape-row:hover { padding-left: 14px; }
 
-.contact-form { position: relative; width: 1180px; margin: 0 auto; box-sizing: border-box; text-align: left; padding: 46px 52px 48px; border-radius: 26px; background: #a9e2e2; box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 2px 4px rgba(50, 40, 30, .1), 0 22px 44px rgba(50, 40, 30, .12); }
-.contact-form::after { border-radius: inherit; }
-.contact-form label { display: block; margin: 0 0 9px; font-size: 20px; font-weight: 600; }
-.contact-form :is(input:not([tabindex='-1']), textarea) { display: block; width: 100%; box-sizing: border-box; height: 60px; margin: 0 0 24px; padding: 0 18px; border: 1px solid rgba(20, 60, 60, .25); border-radius: 12px; background: rgba(255, 255, 255, .72); font: inherit; font-size: 20px; color: #141414; outline: none; transition: background .2s, box-shadow .2s; }
-.contact-form textarea:not([tabindex='-1']) { height: 210px; margin: 0; padding: 15px 18px; line-height: 30px; resize: none; }
-.contact-form :is(input, textarea)::placeholder { color: #6d8080; }
-.contact-form :is(input, textarea):focus { background: #fff; box-shadow: 0 0 0 3px rgba(20, 20, 20, .8); }
-.contact-form button { height: 58px; padding: 0 36px; border: 0; border-radius: 29px; background: #141414; color: #fff; font-size: 20px; font-weight: 600; transition: transform .2s, background .3s; }
-.contact-form button:hover { transform: translateY(-2px); }
-.contact-form button:disabled { opacity: .75; }
-.contact-three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }

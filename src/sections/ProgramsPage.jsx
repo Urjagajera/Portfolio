@@ -5,6 +5,9 @@ import ThreeWords from '../components/ThreeWords';
 import { beliefHeight, programsHeight } from '../lib/heights';
 import { useDesign } from '../lib/design';
 
+const LINE_W = 1225;
+const [BELIEF_1, BELIEF_2] = BELIEF.split(/(?<=ideas become) /);
+const Even = ({ children }) => <span style={{ display: 'block', whiteSpace: 'nowrap', textAlign: 'justify', textAlignLast: 'justify' }}>{children}</span>;
 const FILLS = TABS.slice(0, 4).map((t) => t.on); // card fills come from the side tabs
 const Rich = ({ parts }) => parts.map(([t, hi], i) => <span key={i} style={hi ? { fontWeight: 700 } : undefined}>{t}</span>);
 const TAB_W = 300;
@@ -67,10 +70,12 @@ export default function ProgramsPage() {
       <div style={{ height: beliefHeight(vh), padding: '34px 0 26px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', justifyContent: 'space-evenly' }}>
         <header style={{ textAlign: 'center' }}>
           <p style={{ margin: '0 0 8px', fontSize: 21, lineHeight: '28px', fontWeight: 600, color: '#666' }}>What I believe</p>
-          <h2 className="font-display" style={{ margin: '0 auto', maxWidth: 1400, fontSize: 44, lineHeight: '54px', fontWeight: 800, letterSpacing: '-.02em', textWrap: 'balance' }}>
-            I don&rsquo;t just believe in words. I believe in words that are <span style={{ background: 'linear-gradient(transparent 66%, rgba(150,110,230,.42) 66%)' }}>followed by action</span>.
+          {/* four lines sharing the same left and right edge */}
+          <h2 className="font-display" style={{ margin: '0 auto', width: LINE_W, fontSize: 44, lineHeight: '54px', fontWeight: 800, letterSpacing: '-.02em' }}>
+            <Even>I don&rsquo;t just believe in words. I believe</Even>{' '}
+            <Even>in words that are <span style={{ background: 'linear-gradient(transparent 66%, rgba(150,110,230,.42) 66%)' }}>followed by action</span>.</Even>
           </h2>
-          <p style={{ margin: '16px auto 0', maxWidth: 1300, fontSize: 21, lineHeight: '31px', color: '#444', textWrap: 'balance' }}>{BELIEF}</p>
+          <p style={{ margin: '16px auto 0', width: LINE_W, fontSize: 25, lineHeight: '36px', color: '#444' }}><Even>{BELIEF_1}</Even>{' '}<Even>{BELIEF_2}</Even></p>
         </header>
         <ThreeWords />
       </div>
