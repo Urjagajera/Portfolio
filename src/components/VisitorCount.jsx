@@ -7,6 +7,8 @@ const API = 'https://abacus.jasoncameron.dev';
 const NS = 'folio-k7q2m9';
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$|\.local$/.test(window.location.hostname);
 const KEY = LOCAL ? 'visits-dev' : 'visits';
+// The shown number was restarted at 127 on 25 Dec 2026, when the counter itself stood at 322. New visitors add to it as before.
+const SKIP = LOCAL ? 0 : 322 - 127;
 const SEEN = `counted:${NS}:${KEY}`;
 
 const seen = () => { try { return localStorage.getItem(SEEN) === '1'; } catch { return false; } };
@@ -31,7 +33,7 @@ export default function VisitorCount({ style }) {
 
   useEffect(() => {
     let alive = true;
-    fetchCount().then((v) => { if (alive && Number.isFinite(v)) setTotal(v); }).catch(() => {});
+    fetchCount().then((v) => { if (alive && Number.isFinite(v)) setTotal(Math.max(1, v - SKIP)); }).catch(() => {});
     return () => { alive = false; };
   }, []);
 
