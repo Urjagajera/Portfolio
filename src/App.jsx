@@ -1,4 +1,4 @@
-import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { DesignProvider, useDesign } from './lib/design';
 import Tabs from './components/Tabs';
 import Footer from './components/Footer';
@@ -6,6 +6,7 @@ import HomePage from './sections/HomePage';
 import ThemeCord from './components/ThemeCord';
 import Terminal from './components/TerminalLoader';
 import { lazyPart } from './lib/lazy';
+import { cameForProject } from './lib/route';
 
 const ProjectPage = lazyPart(() => import('./sections/ProjectPage'));
 
@@ -13,7 +14,7 @@ function Shell() {
   const { z, vh } = useDesign();
   const [activeTab, setActiveTab] = useState('home');
   const [project, setProject] = useState(null);
-  const [computerOn, setComputerOn] = useState(false);
+  const [computerOn, setComputerOn] = useState(cameForProject);
   const [mode, setMode] = useState('home');
   const footerRef = useRef(null);
   const savedScroll = useRef(0);
@@ -87,6 +88,14 @@ function Shell() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', onFrame); };
   }, [mode, z, project]);
 
+  // where the page has to be for the computer screen to fill the window
+  const computerTop = () => {
+    const el = document.getElementById('portfolio');
+    return el ? ((el.getBoundingClientRect().top + window.scrollY) / z + 1065 - vh + 1300 + 20) * z : 0;
+  };
+  // opened from a project's own link: start on the computer screen, with that project open
+  useLayoutEffect(() => { if (cameForProject) window.scrollTo({ top: computerTop(), behavior: 'instant' }); }, []);
+
   const scrollTo = useCallback((id) => {
     if (project) {
       setProject(null);
@@ -106,12 +115,7 @@ function Shell() {
       travel(0);
     } else if (id === 'portfolio') {
       setComputerOn(true);
-      const el = document.getElementById('portfolio');
-      if (el) {
-        const top = (el.getBoundingClientRect().top + window.scrollY) / z;
-        const target = (top + 1065 - vh + 1300 + 20) * z;
-        travel(target);
-      }
+      travel(computerTop());
     } else {
       const el = document.getElementById(id);
       if (el) {

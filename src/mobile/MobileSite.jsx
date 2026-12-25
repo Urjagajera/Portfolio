@@ -14,6 +14,7 @@ import { BrandIcon } from '../components/BrandIcons';
 import PostcardForm from '../components/PostcardForm';
 import ImpactPills from '../components/ImpactPills';
 import { lazyPart } from '../lib/lazy';
+import { cameForProject, goToProject, useProject } from '../lib/route';
 import './mobile.css';
 
 const QuickView = lazyPart(() => import('../components/QuickView'));
@@ -332,8 +333,13 @@ const FOLDER_COLORS = ['#86aaaa', '#7fb48a', '#8a5f8f', '#9a9a62'];
 
 function Details({ open }) {
   const [sel, setSel] = useState('r-projects');
+  const project = useProject();
+  useEffect(() => { if (project) setSel('r-projects'); }, [project]);
+  // opened from a project's own link (or refreshed there, which sends phones to the top): start at that project
+  useEffect(() => { if (cameForProject || (project && window.scrollY < 5)) document.querySelector('#m-f-r-projects .pb')?.scrollIntoView({ block: 'start' }); }, []);
   const toggle = (id) => {
     setSel((s) => (s === id ? null : id));
+    if (project) goToProject(null, { replace: true });
     requestAnimationFrame(() => document.getElementById(`m-f-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   };
   return (

@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PROJECTS } from '../data/resume';
+import { projectPath } from '../lib/links';
+import { goToProject, useProject } from '../lib/route';
 import LoopVideo from './LoopVideo';
 import './projectboard.css';
 
@@ -8,9 +10,20 @@ const Cover = ({ p }) => (p.thumb
   ? <img src={p.thumb} alt="" width="560" height="350" loading="lazy" decoding="async" draggable={false} />
   : <div className="pb-type" style={{ background: p.cover }}>{p.name}</div>);
 
+// A real link (it can be copied or opened in a new tab) that switches the page without reloading it.
+// `to` is a project's name, or null for the list.
+function Go({ to, children, ...rest }) {
+  const click = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault();
+    goToProject(to);
+  };
+  return <a href={to ? projectPath(to) : '/'} onClick={click} {...rest}>{children}</a>;
+}
+
 // Pointing at a name (or tabbing to it) shows that project on the right; a click opens it. Phones have no pointer, so
 // there each row carries its own small picture instead.
-function Overview({ onOpen }) {
+function Overview() {
   const [at, setAt] = useState(PROJECTS[0]);
   return (
     <>
@@ -19,15 +32,15 @@ function Overview({ onOpen }) {
         <ul className="pb-list">
           {PROJECTS.map((p) => (
             <li key={p.name}>
-              <button type="button" className={p === at ? 'is-on' : ''} onMouseEnter={() => setAt(p)} onFocus={() => setAt(p)} onClick={() => onOpen(p.name)}>
+              <Go to={p.name} className={p === at ? 'is-on' : ''} onMouseEnter={() => setAt(p)} onFocus={() => setAt(p)}>
                 <span className="pb-mini" aria-hidden="true"><Cover p={p} /></span>
                 <span className="pb-row"><b>{p.name}</b><small>{p.subtitle}</small></span>
                 <i aria-hidden="true">&rarr;</i>
-              </button>
+              </Go>
             </li>
           ))}
         </ul>
-        <div className="pb-stage" onClick={() => onOpen(at.name)} aria-hidden="true">
+        <div className="pb-stage" onClick={() => goToProject(at.name)} aria-hidden="true">
           <div className="pb-frame">{PROJECTS.map((p) => <div key={p.name} className={p === at ? 'is-on' : ''}><Cover p={p} /></div>)}</div>
           <p className="pb-about">{at.pitch}</p>
           <p className="pb-tag">{at.team ? `${at.badge} · Team project` : 'Built on my own'}</p>
@@ -43,7 +56,7 @@ function Metrics({ items }) {
 }
 
 // one project, top to bottom in one scroll: video, summary, what I built, how it works, screenshots
-function Detail({ p, open, onOpen }) {
+function Detail({ p, open }) {
   const shots = p.shots || [];
   const clips = p.videos || (p.video ? [p.video] : []);
   const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
@@ -100,7 +113,7 @@ function Detail({ p, open, onOpen }) {
           </div>
         </section>
       )}
-      <button type="button" className="pb-next" onClick={() => onOpen(next.name)}>Next: <b>{next.name}</b> &rarr;</button>
+      <Go to={next.name} className="pb-next">Next: <b>{next.name}</b> &rarr;</Go>
     </article>
   );
 }
@@ -108,7 +121,7 @@ function Detail({ p, open, onOpen }) {
 // `open(list, i)` shows pictures full size (the viewer belongs to the page around this board)
 export default function ProjectBoard({ open }) {
   const root = useRef(null);
-  const [name, setName] = useState(null);
+  const name = useProject(); // the address bar decides, so every project has its own link
   const p = PROJECTS.find((x) => x.name === name);
   const first = useRef(true);
 
@@ -126,12 +139,12 @@ export default function ProjectBoard({ open }) {
       {p ? (
         <>
           <nav className="pb-names" aria-label="Projects">
-            <button type="button" className="pb-all" onClick={() => setName(null)}>&larr; All projects</button>
-            {PROJECTS.map((x) => <button key={x.name} type="button" aria-current={x === p ? 'true' : undefined} onClick={() => setName(x.name)}>{x.name}</button>)}
+            <Go to={null} className="pb-all">&larr; All projects</Go>
+            {PROJECTS.map((x) => <Go key={x.name} to={x.name} aria-current={x === p ? 'true' : undefined}>{x.name}</Go>)}
           </nav>
-          <Detail key={p.name} p={p} open={open} onOpen={setName} />
+          <Detail key={p.name} p={p} open={open} />
         </>
-      ) : <Overview onOpen={setName} />}
+      ) : <Overview />}
     </div>
   );
 }

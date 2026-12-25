@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { asset } from '../lib/design';
 import { FOLDERS as RESUME_FOLDERS } from '../data/resume';
+import { goToProject, useProject } from '../lib/route';
 import ResumePage from '../sections/ResumePage';
 import { LightboxHost } from './Lightbox';
 import CertCanvas from './CertCanvas';
@@ -66,7 +67,10 @@ export function WindowButtons({ onClose, onMin, onMax, maximized = false, color 
 // The dark "computer" desktop: Portfolio > Browse, with a small notepad window
 // that pops open from the "3AM ideas" folder.
 function Portfolio({ onOpenProject, fit = 1.155, onNote, onClose }) {
-  const [sel, setSel] = useState('r-projects');
+  const [sel, setFolder] = useState('r-projects');
+  const project = useProject();
+  const setSel = (id) => { setFolder(id); if (id !== 'r-projects') goToProject(null, { replace: true }); };
+  useEffect(() => { if (project) setFolder('r-projects'); }, [project]); // Back button to a project
   const [note, setNoteRaw] = useState(false);
   const setNote = (v) => { setNoteRaw(v); onNote && onNote(v); };
   const [lbHost, setLbHost] = useState(null); // screenshots / certificates open over the whole window
@@ -81,7 +85,7 @@ function Portfolio({ onOpenProject, fit = 1.155, onNote, onClose }) {
       className="relative"
       style={{
         width: 1181, height: 737, transformOrigin: '50% 100%',
-        transform: win === 'min' ? `translateY(${Math.round(737 * fit * 0.1)}px) scale(${fit * 0.06})` : `scale(${fit})`,
+        transform: win === 'min' ? `translateY(${Math.round(737 * fit * 0.1)}px) scale(${fit * 0.06})` : `translateY(${Math.round(737 * (fit - 1) / 2)}px) scale(${fit})`, // it grows from its bottom edge, so move it down to stay centred
         opacity: win === 'min' ? 0 : 1, pointerEvents: win === 'min' ? 'none' : undefined,
         transition: 'transform .5s cubic-bezier(.6,0,.3,1), opacity .4s ease .1s',
       }}

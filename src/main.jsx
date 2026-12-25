@@ -4,7 +4,9 @@ import './index.css';
 import './playground.css';
 import App from './App';
 import { fadeInPictures } from './lib/lazy';
+import { startStats } from './lib/stats';
 
 fadeInPictures();
+startStats();
 
 createRoot(document.getElementById('root')).render(<App />);
