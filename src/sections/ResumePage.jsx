@@ -5,6 +5,7 @@ import { BrandIcon } from '../components/BrandIcons';
 import { TABS } from '../components/Tabs';
 import LoopVideo from '../components/LoopVideo';
 import Playground from '../components/Playground';
+import ProjectBoard from '../components/ProjectBoard';
 
 // theme colours (the side tabs): strong `on` + soft `off`
 const THEME = Object.fromEntries(TABS.map((t) => [t.id, { on: t.on, off: t.off }]));
@@ -138,52 +139,7 @@ function Gallery({ items: all, cols = 3 }) {
 
 /* ---------------------------------------------------------------- pages */
 
-function Projects() {
-  const open = useContext(OpenCtx);
-  const list = R.PROJECTS.filter((p) => !p.sample || R.MARK_PLACEHOLDERS);
-  return (
-    <>
-      <Head title="Projects" sub={list.map((p) => clean(p.name)).join(' | ')} />
-      {list.map((p, i) => (
-        <div key={p.name} style={{ paddingTop: i ? 56 : 0, marginTop: i ? 56 : 0, borderTop: i ? '1.5px solid #222' : 'none' }}>
-          <div className="flex items-center" style={{ fontSize: 18, color: '#555', gap: 12 }}>
-            0{i + 1} / 0{list.length} {p.sample && <SampleTag>sample project</SampleTag>}
-          </div>
-          <H3 style={{ fontSize: 40, lineHeight: '46px' }}><T s={p.name} /></H3>
-          <div style={{ fontSize: 24, marginBottom: 6 }}><T s={p.subtitle} /></div>
-          <div className="italic" style={{ fontSize: 19, marginBottom: 18 }}><T s={p.badge} /> | <T s={p.meta} /></div>
-          <Links live={p.live} repo={p.repo} />
-          {p.video && <LoopVideo {...p.video} style={{ margin: '6px 0 26px' }} />}
-          {p.videos && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 22, margin: '6px 0 26px', alignItems: 'start' }}>
-              {p.videos.map((v) => (
-                <div key={v.src}>
-                  <Label style={{ margin: '0 0 8px' }}>{v.label}</Label>
-                  <LoopVideo {...v} />
-                </div>
-              ))}
-            </div>
-          )}
-          {p.paras && p.paras.map((t) => <P key={t}><T s={t} /></P>)}
-          {p.role && <P><b>My role:</b> <T s={p.role} /></P>}
-          {p.points && <List items={p.points} />}
-          <Metrics items={p.metrics} />
-          {p.diagram && (
-            <>
-              <Label>{p.diagram.caption}</Label>
-              <button onClick={() => open([p.diagram], 0)} className="resume-thumb" style={{ padding: 0, border: 0, background: 'transparent', width: '100%', display: 'block' }}>
-                <img src={p.diagram.src} alt={p.diagram.caption} loading="lazy" decoding="async" draggable={false} style={{ width: '100%', display: 'block', borderRadius: 10, border: '1.5px solid #222' }} />
-              </button>
-            </>
-          )}
-          {realItems(p.shots).length > 0 && <><Label>Screenshots</Label><Gallery items={p.shots} /></>}
-          <Tech t={p.tech} />
-          {p.achievement && <P><b>Achievement:</b> {p.achievement}</P>}
-        </div>
-      ))}
-    </>
-  );
-}
+const Projects = () => <ProjectBoard open={useContext(OpenCtx)} />;
 
 function Internship() {
   const i = R.INTERNSHIP;
@@ -507,9 +463,9 @@ export default function ResumePage({ id, nav, wide = false }) {
         <C />
       </OpenCtx.Provider>
       {lb && <Lightbox list={lb.list} i={lb.i} host={host} onClose={() => setLb(null)} onGo={(i) => setLb((s) => ({ ...s, i }))} />}
-      <div style={{ marginTop: 56 }}>
+      {id !== 'r-projects' && <div style={{ marginTop: 56 }}>
         <button onClick={nav.onBack} style={{ width: 291, height: 64, border: '1.5px solid #222', background: 'transparent', fontSize: 18, textTransform: 'uppercase' }}>&lt; Back</button>
-      </div>
+      </div>}
     </div>
   );
 }

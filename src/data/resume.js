@@ -84,6 +84,7 @@ export const INTERNSHIP = {
 export const PROJECTS = [
   {
     name: 'Nirman',
+    team: true, thumb: '/assets/thumbs/nirman.webp',
     subtitle: 'AI-Powered Solution Builder',
     badge: 'CHAOS2COMMIT 2026 - 2nd Prize',
     meta: '3-member team',
@@ -102,6 +103,7 @@ export const PROJECTS = [
   },
   {
     name: 'CourtCall',
+    team: true, thumb: '/assets/thumbs/courtcall.webp',
     subtitle: 'Real-time Courtroom Communication',
     badge: 'Nexconn Build Challenge 2026',
     meta: 'Team of 4 | Live',
@@ -125,6 +127,7 @@ export const PROJECTS = [
   },
   {
     name: 'SchemeSetu',
+    thumb: '/assets/thumbs/schemesetu.webp',
     subtitle: 'Government Scheme Discovery Platform',
     badge: '2026',
     meta: 'Individual | Deployed',
@@ -145,6 +148,7 @@ export const PROJECTS = [
   },
   {
     name: 'Shruti',
+    thumb: '/assets/thumbs/shruti.webp',
     subtitle: 'Photos of a book, turned into a book that reads itself aloud',
     badge: '2026',
     meta: 'Individual | Installable app (PWA)',
@@ -165,6 +169,7 @@ export const PROJECTS = [
   },
   {
     name: 'CrackIt',
+    cover: '#f6c9ce', // no screenshots yet: a plain title cover
     subtitle: 'AI Interview Coach',
     badge: '2026',
     meta: 'Individual',
@@ -182,6 +187,7 @@ export const PROJECTS = [
   },
   {
     name: 'Strux',
+    cover: '#cfe6e4', // no screenshots yet: a plain title cover
     subtitle: 'AI Productivity Operating System',
     badge: '2025/2026',
     meta: 'Individual | Completed | Deployed',
@@ -200,6 +206,7 @@ export const PROJECTS = [
   },
   {
     name: 'NutriFit',
+    thumb: '/assets/thumbs/nutrifit.webp',
     subtitle: 'Fitness & Nutrition Management Platform',
     badge: '2025',
     meta: 'Individual | Completed',

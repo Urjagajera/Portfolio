@@ -7,6 +7,7 @@ import { TABS } from '../components/Tabs';
 import QuickView from '../components/QuickView';
 import VisitorCount from '../components/VisitorCount';
 import LoopVideo from '../components/LoopVideo';
+import ProjectBoard from '../components/ProjectBoard';
 import Playground from '../components/Playground';
 import Lightbox from '../components/Lightbox';
 import Doodle from '../components/Doodle';
@@ -156,33 +157,6 @@ const Links = ({ repo, live }) => ((repo || live) ? (
 const Tech = ({ t }) => <p className="m-tech"><b>Tech:</b> {t}</p>;
 
 /* ---------------------------------------------------------------- the ten folders */
-
-function Projects({ open }) {
-  return R.PROJECTS.map((p, i) => (
-    <article key={p.name} className="m-project">
-      <div className="m-muted">0{i + 1} / 0{R.PROJECTS.length}</div>
-      <h4 className="m-h4">{p.name}</h4>
-      <div className="m-sub">{p.subtitle}</div>
-      <div className="m-muted m-italic">{clean(p.badge)} | {clean(p.meta)}</div>
-      <Links repo={p.repo} live={p.live} />
-      {p.video && <LoopVideo {...p.video} style={{ margin: '12px 0 4px' }} />}
-      {p.videos?.map((v) => (
-        <div key={v.src} style={{ marginTop: 12 }}>
-          <div className="m-label">{v.label}</div>
-          <LoopVideo {...v} style={{ marginTop: 6 }} />
-        </div>
-      ))}
-      {p.paras?.map((t) => <p key={t.slice(0, 20)} className="m-p">{t}</p>)}
-      {p.role && <p className="m-p"><b>My role:</b> {p.role}</p>}
-      {p.points && <List items={p.points} />}
-      <Metrics items={p.metrics} />
-      {p.diagram && <Thumbs items={[p.diagram]} open={open} />}
-      <Thumbs items={p.shots} open={open} />
-      <Tech t={p.tech} />
-      {p.achievement && <p className="m-p"><b>Achievement:</b> {p.achievement}</p>}
-    </article>
-  ));
-}
 
 function Internship({ open }) {
   const i = R.INTERNSHIP;
@@ -349,7 +323,7 @@ function ContactLinks({ dark }) {
 }
 
 const FOLDER_VIEWS = {
-  'r-projects': Projects, 'r-internship': Internship, 'r-education': Education, 'r-skills': Skills,
+  'r-projects': ProjectBoard, 'r-internship': Internship, 'r-education': Education, 'r-skills': Skills,
   'r-leadership': Leadership, 'r-hackathons': Hackathons, 'r-achievements': Achievements,
   'r-certificates': Certificates, 'r-additional': Additional, 'r-contact': SummaryContact, 'r-playground': Playground,
 };
