@@ -25,27 +25,16 @@ const CodolioIcon = () => (
   </svg>
 );
 
-// "jelly files": a black folder with a yellow paper stack and ruler tucked behind it.
+// A black folder: the last one in the stack.
 const Footer = forwardRef(function Footer(_, ref) {
   return (
-    <footer ref={ref} className="relative" style={{ height: 715 }}>
-      {/* pink & green flags */}
-      <div className="absolute" style={{ left: 172, top: 56, width: 52, height: 86, background: '#d049b8' }} />
-      <div className="absolute" style={{ left: 248, top: 76, width: 58, height: 66, background: '#a8f58c', transform: 'rotate(7deg)' }} />
-      {/* ruler strip + yellow sheet */}
-      <div className="absolute" style={{
-        left: 300, top: 146, width: 1550, height: 40, background: '#e6e6ea',
-        backgroundImage: 'repeating-linear-gradient(90deg, transparent 0 44px, #b5b7c2 44px 46px)',
-        backgroundSize: '100% 22px', backgroundRepeat: 'no-repeat',
-      }} />
-      <div className="absolute" style={{ left: 1800, top: 146, width: 90, height: 40, background: '#e6e6ea', borderRadius: '0 40px 0 0' }} />
-      <div className="absolute" style={{ left: 42, top: 166, width: 1810, height: 44, background: '#ead98e' }} />
+    <footer ref={ref} className="relative" style={{ height: 470 }}>
       {/* black flap */}
-      <div className="absolute grain overflow-hidden keep-dark" style={{ left: 0, top: 208, width: 1890, height: 507, background: '#191919', borderRadius: '30px 30px 0 0' }}>
-        <div className="absolute font-mono font-bold text-white text-right" style={{ right: 96, top: 76, fontSize: 25, lineHeight: '39px' }}>
+      <div className="absolute grain overflow-hidden keep-dark" style={{ left: 0, top: 66, width: 1890, height: 404, background: '#191919', borderRadius: '30px 30px 0 0' }}>
+        <div className="absolute font-mono font-bold text-white text-right" style={{ right: 96, top: 56, fontSize: 25, lineHeight: '39px' }}>
           Build<br />Create<br />Explore
         </div>
-        <div className="absolute font-mono text-white" style={{ left: 94, bottom: 62 }}>
+        <div className="absolute font-mono text-white" style={{ left: 94, bottom: 54 }}>
           <button type="button" className="term-open" onClick={() => window.dispatchEvent(new Event('open-terminal'))}>
             <b>&gt;_</b> psst... press <kbd>`</kbd> anywhere to open my terminal
           </button>
@@ -53,7 +42,7 @@ const Footer = forwardRef(function Footer(_, ref) {
             All rights reserved | Urja Gajera 2026
           </div>
         </div>
-        <div className="absolute flex flex-col items-end font-mono text-white" style={{ right: 96, bottom: 62 }}>
+        <div className="absolute flex flex-col items-end font-mono text-white" style={{ right: 96, bottom: 54 }}>
           <div className="flex items-center" style={{ gap: 14, marginBottom: 14 }}>
             <a href={`mailto:${CONTACT.email}`} title="Email">
               <Social label="Email" viewBox="0 0 24 24">
@@ -79,7 +68,7 @@ const Footer = forwardRef(function Footer(_, ref) {
         </div>
       </div>
       {/* folder tab */}
-      <div className="absolute grain overflow-hidden flex items-center justify-center text-white font-mono keep-dark" style={{ left: 85, top: 142, width: 323, height: 68, background: '#191919', borderRadius: '30px 30px 0 0', fontSize: 27 }} />
+      <div className="absolute grain overflow-hidden flex items-center justify-center text-white font-mono keep-dark" style={{ left: 85, top: 0, width: 323, height: 68, background: '#191919', borderRadius: '30px 30px 0 0', fontSize: 27 }} />
     </footer>
   );
 });

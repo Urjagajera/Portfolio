@@ -22,7 +22,7 @@ export default function Tabs({ active, onSelect, dark, footerRef }) {
     const on = () => {
       const el = footerRef?.current;
       if (!el) { setShift(0); return; }
-      const top = (el.getBoundingClientRect().top + 208 * z) / z; // top of the black flap, design px
+      const top = (el.getBoundingClientRect().top + 66 * z) / z; // top of the black flap, design px
       const v = Math.max(0, 808 - top + 20); setShift(Number.isFinite(v) ? v : 0);
     };
     let raf = 0;

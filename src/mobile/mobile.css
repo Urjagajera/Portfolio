@@ -30,7 +30,6 @@
 .m-pills .impact-pill b { font-size: 15px; }
 .m-hl { background: linear-gradient(transparent 62%, rgba(150,110,230,.45) 62%); }
 .m-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.m-play { position: relative; height: 130px; margin-top: 8px; }
 
 /* ---------- buttons, text */
 .m-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
@@ -125,14 +124,15 @@
 .m-program li { padding: 7px 0; border-top: 1px solid rgba(20,20,20,.2); }
 
 /* ---------- contact form */
-.m-form { position: relative; display: flex; flex-direction: column; background: #8fe4e6; border: 2px solid var(--ink); border-radius: 26px; padding: 20px 18px 22px; box-shadow: 5px 5px 0 var(--ink); }
-.m-form label { font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 16px; margin-top: 14px; }
-.m-form input, .m-form textarea { width: 100%; margin-top: 6px; border: 0; border-bottom: 2px solid #1b2b2b; background: rgba(255,255,255,.35); padding: 10px 10px; font-family: 'Courier Prime', monospace; font-style: italic; font-size: 16px; color: #111; border-radius: 6px 6px 0 0; outline: none; }
-.m-form textarea { border: 1.5px solid #1b2b2b; border-radius: 6px; resize: vertical; }
-.m-form input:focus, .m-form textarea:focus { background: rgba(255,255,255,.7); }
-.m-submit { margin-top: 18px; min-height: 48px; border: 0; border-radius: 8px; color: #fff; font-size: 17px; font-weight: 600; transition: background .3s; }
+.m-form { position: relative; display: flex; flex-direction: column; background: #a9e2e2; border-radius: 22px; padding: 20px 18px 22px; box-shadow: 0 1px 2px rgba(50,40,30,.1), 0 14px 28px rgba(50,40,30,.12); }
+.m-form label { font-weight: 600; font-size: 16px; margin-top: 14px; }
+.m-form input, .m-form textarea { width: 100%; margin-top: 6px; border: 1px solid rgba(20,60,60,.25); background: rgba(255,255,255,.72); padding: 12px 13px; font: inherit; font-size: 16px; color: #111; border-radius: 11px; outline: none; }
+.m-form textarea { resize: vertical; }
+.m-form :is(input, textarea)::placeholder { color: #5f7373; }
+.m-form :is(input, textarea):focus { background: #fff; box-shadow: 0 0 0 2px #141414; }
+.m-submit { margin-top: 18px; min-height: 50px; border: 0; border-radius: 25px; color: #fff; font-size: 17px; font-weight: 600; transition: background .3s; }
 .m-submit:disabled { opacity: .75; }
-.m-form-status { margin-top: 10px; font-family: 'Courier Prime', monospace; font-size: 15px; min-height: 1em; }
+.m-form-status { margin-top: 10px; font-size: 15px; min-height: 1em; }
 
 /* ---------- footer */
 .m-footer { position: relative; margin-top: 40px; background: #191919; color: #fff; border-radius: 26px 26px 0 0; padding: 28px var(--gutter) 34px; font-family: 'Courier Prime', monospace; }
@@ -154,3 +154,6 @@
   .m-sheet, .m-sheet-bg { animation: none; }
   .m-site section { scroll-behavior: auto; }
 }
+
+.m-about-photo { width: 220px; margin: 18px auto 22px; padding: 10px 10px 9px; transform: rotate(-2deg); }
+.m-about-photo figcaption { padding-top: 8px; font-size: 14px; line-height: 1.35; }

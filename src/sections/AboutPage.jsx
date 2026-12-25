@@ -1,36 +1,30 @@
 import React from 'react';
-import MaskWord from '../components/MaskWord';
-import { asset } from '../lib/design';
-import Doodle from '../components/Doodle';
 import { ABOUT, ABOUT_TITLE } from '../data/about';
 
-const T = { fontSize: 23, lineHeight: '42px', color: '#444448' };
+export const ABOUT_HEIGHT = 1440;
+
+const Photo = ({ src, w, h, children, style }) => (
+  <figure className="photo-print" style={style}>
+    <img src={src} alt={children} width={w} height={h} loading="lazy" decoding="async" draggable={false} />
+    <figcaption>{children}</figcaption>
+  </figure>
+);
 
 export default function AboutPage() {
-  const img = (n, l, t, w, extra) => (
-    <img src={asset(n)} alt="" loading="lazy" decoding="async" draggable={false} className="absolute mul pointer-events-none" style={{ left: l, top: t, width: w, ...extra }} />
-  );
+  const [lead, second, ...rest] = ABOUT;
   return (
-    <div className="relative" style={{ height: 2380 }}>
-      {img('about_top.webp', 60, 0, 1828)}
-
-      {/* decorations */}
-      {img('about_pen.webp', 1590, 560, 270)}
-      {img('about_gummy_y.jpg', 140, 520, 105)}
-      {img('about_floppy.jpg', 80, 930, 167)}
-      {img('about_squiggle.jpg', 1480, 1780, 240)}
-      <Doodle n="headphones" x={300} y={720} w={130} r={-6} hint="drag me" />
-      <Doodle n="book" x={1450} y={1000} w={130} r={5} />
-
-      <MaskWord word="hel" style={{ position: 'absolute', left: 660, top: 290 }} />
-
-      <div className="absolute" style={{ left: 495, top: 570, width: 910, ...T }}>
-        <p className="m-0 font-display" style={{ fontSize: 32, fontWeight: 700, color: '#161616', lineHeight: '46px', letterSpacing: '-0.01em' }}>
-          {ABOUT_TITLE}
-        </p>
-        {ABOUT.map((t) => <p key={t.slice(0, 24)} style={{ margin: '38px 0 0' }}>{t}</p>)}
+    <div style={{ height: ABOUT_HEIGHT, padding: '100px 150px 0' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 400px', columnGap: 130, alignItems: 'start' }}>
+        <div>
+          <h2 className="m-0 font-display" style={{ fontSize: 50, lineHeight: '58px', fontWeight: 800, letterSpacing: '-.02em' }}>{ABOUT_TITLE}</h2>
+          <p style={{ margin: '34px 0 0', fontSize: 30, lineHeight: '46px', color: '#1d1d1d' }}>{lead}</p>
+          <p style={{ margin: '28px 0 0', fontSize: 23, lineHeight: '37px', color: '#444' }}>{second}</p>
+        </div>
+        <Photo src="/assets/thumbs/me-gbm.webp" w="440" h="550" style={{ transform: 'rotate(2deg)', marginTop: 6 }}>Opening the IEEE General Body Meeting</Photo>
+      </div>
+      <div style={{ columnCount: 2, columnGap: 70, marginTop: 70, paddingTop: 44, borderTop: '1px solid rgba(20,20,20,.2)', fontSize: 22, lineHeight: '36px', color: '#444' }}>
+        {rest.map((t) => <p key={t.slice(0, 24)} style={{ margin: 0, padding: '0 0 26px', breakInside: 'avoid' }}>{t}</p>)}
       </div>
     </div>
   );
 }
-

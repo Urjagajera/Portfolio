@@ -11,7 +11,6 @@ import ThreeWords from '../components/ThreeWords';
 import ProjectBoard from '../components/ProjectBoard';
 import Playground from '../components/Playground';
 import Lightbox from '../components/Lightbox';
-import Doodle from '../components/Doodle';
 import Wordmark from '../components/Wordmark';
 import { BrandIcon } from '../components/BrandIcons';
 import { useContactForm, honeypotProps } from '../lib/contactForm';
@@ -394,12 +393,11 @@ function About() {
   return (
     <section id="m-about" className="m-section">
       <SectionHead kicker="About" title={ABOUT_TITLE} color={COLOR.about.on} />
+      <figure className="photo-print m-about-photo">
+        <img src="/assets/thumbs/me-gbm.webp" alt="Me speaking at the IEEE General Body Meeting" width="440" height="550" loading="lazy" decoding="async" />
+        <figcaption>Opening the IEEE General Body Meeting</figcaption>
+      </figure>
       {ABOUT.map((t, i) => <p key={t.slice(0, 24)} className={`m-p ${i === 0 ? 'm-p-lead' : ''}`}>{t}</p>)}
-      <div className="m-play" aria-label="Stickers you can drag">
-        <Doodle n="headphones" x={10} y={10} w={74} r={-6} hint="drag me" />
-        <Doodle n="book" x={130} y={20} w={70} r={5} />
-        <Doodle n="belt" x={235} y={18} w={84} r={4} />
-      </div>
     </section>
   );
 }
@@ -412,13 +410,13 @@ function Contact() {
       <form className="m-form grain" onSubmit={submit}>
         <input {...honeypotProps} />
         <p className="m-p">Have an internship, a project or a question? Send a message and it lands straight in my inbox.</p>
-        <label htmlFor="m-cf-name">name *</label>
+        <label htmlFor="m-cf-name">Name *</label>
         <input id="m-cf-name" name="name" required autoComplete="name" value={f.name} onChange={set('name')} placeholder="Your name" />
-        <label htmlFor="m-cf-email">email *</label>
+        <label htmlFor="m-cf-email">Email *</label>
         <input id="m-cf-email" name="email" type="email" required autoComplete="email" value={f.email} onChange={set('email')} placeholder="you@company.com" />
-        <label htmlFor="m-cf-phone">phone</label>
-        <input id="m-cf-phone" name="phone" type="tel" autoComplete="tel" value={f.phone} onChange={set('phone')} placeholder="optional" />
-        <label htmlFor="m-cf-msg">message *</label>
+        <label htmlFor="m-cf-phone">Phone</label>
+        <input id="m-cf-phone" name="phone" type="tel" autoComplete="tel" value={f.phone} onChange={set('phone')} placeholder="Optional" />
+        <label htmlFor="m-cf-msg">Message *</label>
         <textarea id="m-cf-msg" name="message" required rows={5} value={f.message} onChange={set('message')} placeholder="Hi Urja, we have an internship opening..." />
         <button type="submit" className="m-submit" disabled={status === 'sending'} style={{ background: status === 'sent' ? '#2f7d4f' : '#141414' }}>{btnText}</button>
         <div role="status" aria-live="polite" className="m-form-status">

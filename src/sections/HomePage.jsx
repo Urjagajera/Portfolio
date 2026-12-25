@@ -9,7 +9,7 @@ import AboutPage from './AboutPage';
 import { asset, clamp, easeInOut, useDesign } from '../lib/design';
 import { AVAILABILITY, HEADLINE } from '../data/resume';
 import ImpactPills from '../components/ImpactPills';
-import { useContactForm, honeypotProps } from '../lib/contactForm';
+import ContactSection from './ContactSection';
 import QuickView from '../components/QuickView';
 import { INTRO } from '../lib/intro';
 
@@ -295,54 +295,6 @@ function HowDo({ onPrograms }) {
   );
 }
 
-/* ---------------------------------------------------------- teal card */
-
-function TealForm() {
-  const { f, set, status, submit, mailto, btnText } = useContactForm();
-  const label = 'font-mono font-bold text-[#111]';
-  const line = { borderBottom: '2px solid #1b2b2b' };
-  const fld = 'w-full bg-transparent border-0 outline-none font-mono italic';
-
-  return (
-    <section className="relative" style={{ height: 1150 }}>
-      <img src={asset('earphones.webp')} alt="" loading="lazy" decoding="async" draggable={false} className="absolute" style={{ left: 0, top: 745, width: 290 }} />
-      <div className="absolute grain" style={{ left: 265, top: 155, width: 1265, height: 877, background: '#8fe4e6', borderRadius: 52, transform: 'rotate(-.4deg)', boxShadow: '0 12px 30px rgba(0,0,0,.12)' }} />
-      <form
-        onSubmit={submit}
-        className="absolute" style={{ left: 0, top: 0, width: 1890, height: 1150 }}
-      >
-        <input {...honeypotProps} />
-        <div className="absolute" style={{ left: 493, top: 301, width: 306 }}>
-          <label htmlFor="cf-name" className={label} style={{ fontSize: 23 }}>name *</label>
-          <div style={{ ...line, height: 60, marginTop: 18 }}><input id="cf-name" name="name" required autoComplete="name" value={f.name} onChange={set('name')} className={fld} style={{ fontSize: 19, padding: '14px 14px 0' }} placeholder="Your name" /></div>
-          <label htmlFor="cf-email" className={label} style={{ fontSize: 23, display: 'block', marginTop: 4 }}>email *</label>
-          <div style={{ ...line, height: 60, marginTop: 18 }}><input id="cf-email" name="email" required type="email" autoComplete="email" value={f.email} onChange={set('email')} className={fld} style={{ fontSize: 19, padding: '14px 14px 0' }} placeholder="you@company.com" /></div>
-          <label htmlFor="cf-phone" className={label} style={{ fontSize: 23, display: 'block', marginTop: 4 }}>phone</label>
-          <div style={{ ...line, height: 60, marginTop: 18 }}><input id="cf-phone" name="phone" type="tel" autoComplete="tel" value={f.phone} onChange={set('phone')} className={fld} style={{ fontSize: 19, padding: '14px 14px 0' }} placeholder="optional" /></div>
-        </div>
-        <div className="absolute" style={{ left: 825, top: 301, width: 575 }}>
-          <label htmlFor="cf-msg" className={label} style={{ fontSize: 23 }}>message *</label>
-          <textarea id="cf-msg" name="message" required value={f.message} onChange={set('message')} placeholder="Hi Urja, we have an internship opening..." className="w-full bg-transparent font-mono italic outline-none block" style={{ marginTop: 16, height: 218, border: '1px solid #1b2b2b', padding: '14px 14px', fontSize: 19, resize: 'none' }} />
-          <div className="flex items-center" style={{ marginTop: 38, gap: 22 }}>
-            <button type="submit" disabled={status === 'sending'} className="text-white" style={{ width: 244, height: 50, borderRadius: 6, background: status === 'sent' ? '#2f7d4f' : '#6a9394', border: 0, fontSize: 20, opacity: status === 'sending' ? 0.75 : 1, transition: 'background .3s' }}>
-              {btnText}
-            </button>
-            <div role="status" aria-live="polite" className="font-mono" style={{ fontSize: 17, lineHeight: '23px', color: '#1b2b2b', maxWidth: 310 }}>
-              {status === 'sent' && 'Thanks! Your message reached my inbox. I’ll reply soon.'}
-              {status === 'error' && <>Couldn’t send right now. <a href={mailto} className="underline">Email it instead</a>.</>}
-            </div>
-          </div>
-        </div>
-        <a href="mailto:urjagajera12@gmail.com" className="absolute font-mono font-bold text-[#111] no-underline" style={{ left: 488, top: 748, fontSize: 25 }}>urjagajera12@gmail.com</a>
-      </form>
-      <img src={asset('teal_sticker.webp')} alt="" loading="lazy" decoding="async" draggable={false} className="absolute" style={{ left: 1296, top: 571, width: 344 }} />
-      
-      
-      <Doodle n="mail" x={1610} y={190} w={150} r={6} />
-    </section>
-  );
-}
-
 export default function HomePage({ on, setOn, onOpenProject, onMode, onGo }) {
   return (
     <>
@@ -356,7 +308,7 @@ export default function HomePage({ on, setOn, onOpenProject, onMode, onGo }) {
         <AboutPage />
       </section>
       <section id="contact">
-        <TealForm />
+        <ContactSection />
       </section>
     </>
   );
