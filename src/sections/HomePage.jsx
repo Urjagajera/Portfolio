@@ -1,7 +1,6 @@
 import React, { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Header from '../components/Header';
 import LivingDesk from '../components/LivingDesk';
-import Doodle from '../components/Doodle';
 import Wordmark from '../components/Wordmark';
 import { asset, clamp, easeInOut, useDesign } from '../lib/design';
 import { AVAILABILITY } from '../data/resume';
@@ -76,11 +75,6 @@ function Hero({ onGo }) {
       {/* impact strip: the proof points a recruiter should see first */}
       <ImpactPills className="absolute flex justify-center list-none m-0 p-0" style={{ left: 220, right: 220, top: at(0.815), gap: 14, zIndex: 2 }} base={650} spread={800} fall={-680} />
       <div className="absolute left-0 w-full pointer-events-none" style={{ bottom: 0, height: 170, zIndex: 1, background: 'linear-gradient(rgba(250,250,248,0), #fafaf8)' }} />
-      {/* flat stickers in the corners: pick one up and throw it */}
-      <Doodle n="compass" x={128} y={at(0.25)} w={108} r={-8} z={2} intro={700} />
-      <Doodle n="cloud" x={1604} y={at(0.41)} w={150} r={5} z={2} intro={820} />
-      <Doodle n="rocket" x={112} y={at(0.69)} w={118} r={-10} z={2} hint="drag me" intro={1050} />
-      <Doodle n="cat" x={1672} y={at(0.75)} w={104} r={-4} z={2} intro={1180} />
     </section>
   );
 }
